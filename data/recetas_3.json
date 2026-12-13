@@ -1,0 +1,635 @@
+[
+  {
+    "id": 61, "title": "Tres Leches de Coco y Canela", "country": "Colombia", "type": "Tartas y Pasteles",
+    "activeMin": 30, "totalMin": 210, "timeCat": "long", "diff": "Fácil", "yield": "12 porciones",
+    "img": "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=640&q=80", "emoji": "🥥",
+    "desc": "Bizcocho aireado empapado en crema de leche de coco, leche condensada y evaporada con cobertura de merengue.",
+    "ingredients": [
+      { "amount": 5, "unit": "ud", "orig": "5 grandes", "name": "huevos L separados montados con 140 g de azúcar y 150 g de harina común" },
+      { "amount": 350, "unit": "g", "orig": "1 lata", "name": "leche condensada mezclada con 250 ml de leche evaporada y 250 ml de leche de coco" },
+      { "amount": 300, "unit": "ml", "orig": "1 ¼ cups", "name": "nata montada, 40 g de coco rallado tostado y canela molida" }
+    ],
+    "steps": [
+      "Monta las 5 claras a punto de nieve añadiendo los 140 g de azúcar poco a poco hasta obtener picos firmes.",
+      "Incorpora las 5 yemas de una en una batiendo a velocidad mínima.",
+      "Tamiza los 150 g de harina con 5 g de levadura química e intégralos con espátula con movimientos envolventes.",
+      "Vierte en una fuente rectangular honda engrasada y hornea a 180 °C durante 25 minutos.",
+      "Cuando el bizcocho esté tibio, pincha toda su superficie con un tenedor y vierte lentamente la mezcla de leche condensada, evaporada y leche de coco.",
+      "Refrigera mínimo 3 horas, cubre con nata montada, coco rallado tostado y canela."
+    ],
+    "subs": "La leche de coco de cocina en lata se vende en cualquier supermercado español.",
+    "tip": "Tostar el coco rallado 3 minutos en sartén seca potencia muchísimo su aroma."
+  },
+  {
+    "id": 62, "title": "Brigadeiros Brasileños de Chocolate", "country": "Brasil", "type": "Galletas y Pequeños Dulces",
+    "activeMin": 20, "totalMin": 50, "timeCat": "fast", "diff": "Fácil", "yield": "20 trufas",
+    "img": "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=640&q=80", "emoji": "🇧🇷",
+    "desc": "Trufas brasileñas cremosas cocidas a fuego suave con leche condensada, cacao puro y mantequilla.",
+    "ingredients": [
+      { "amount": 395, "unit": "g", "orig": "1 lata estándar", "name": "leche condensada" },
+      { "amount": 30, "unit": "g", "orig": "4 tbsp", "name": "cacao puro en polvo tamizado" },
+      { "amount": 20, "unit": "g", "orig": "1 ½ tbsp", "name": "mantequilla sin sal y 1 pizca de sal" },
+      { "amount": 80, "unit": "g", "orig": "½ cup", "name": "fideos de chocolate para rebozar" }
+    ],
+    "steps": [
+      "Pon en un cazo antiadherente la leche condensada, el cacao puro tamizado, la mantequilla y una pizca de sal.",
+      "Cocina a fuego bajo removiendo continuamente con espátula de silicona durante 10–12 minutos hasta que la masa espese y al inclinar el cazo se despegue en bloque del fondo.",
+      "Vuelca la masa en un plato engrasado con mantequilla, tapa a piel con film y deja enfriar por completo en la nevera.",
+      "Úntate las manos con un poco de mantequilla, toma porciones de 20 g, forma bolitas lisas y rebózalas en fideos de chocolate."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "El punto exacto llega cuando pasas la espátula por el centro del cazo y el camino tarda 2 segundos en cerrarse."
+  },
+  {
+    "id": 63, "title": "Pão de Ló Cremoso Portugués", "country": "Portugal", "type": "Bizcochos y Masas Horneadas",
+    "activeMin": 20, "totalMin": 45, "timeCat": "fast", "diff": "Media", "yield": "8 porciones (20 cm)",
+    "img": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=640&q=80", "emoji": "🇵🇹",
+    "desc": "Bizcocho tradicional portugués de huevo con corazón tierno y semilíquido que funciona como su propia crema.",
+    "ingredients": [
+      { "amount": 5, "unit": "ud", "orig": "5 + 5 yemas", "name": "huevos enteros L más 5 yemas extra" },
+      { "amount": 160, "unit": "g", "orig": "¾ cup + 1 tbsp", "name": "azúcar blanco" },
+      { "amount": 75, "unit": "g", "orig": "⅔ cup", "name": "harina de repostería tamizada y 1 pizca de sal" }
+    ],
+    "steps": [
+      "Precalienta el horno a 200 °C y forra un molde redondo de 20 cm con papel de horno dejando que sobresalga bastante por los bordes.",
+      "Bate los 5 huevos enteros, las 5 yemas y los 160 g de azúcar con varillas eléctricas durante 10 minutos hasta triplicar su volumen y lograr una espuma densa.",
+      "Tamiza la harina con una pizca de sal sobre la espuma e intégrala con espátula con movimientos muy suaves.",
+      "Vierte en el molde preparado y hornea a 200 °C durante 14–16 minutos exactos para que los bordes cuajen pero el centro quede cremoso.",
+      "Deja reposar 15 minutos antes de abrir el papel y servir."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "No lo hornees de más: el atractivo del Pão de Ló de Ovar es su centro meloso al partirlo."
+  },
+  {
+    "id": 64, "title": "Medovik (Tarta Rusa de Miel y Crema Agria)", "country": "Rusia", "type": "Tartas y Pasteles",
+    "activeMin": 50, "totalMin": 360, "timeCat": "long", "diff": "Avanzada", "yield": "12 porciones (22 cm)",
+    "img": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=640&q=80", "emoji": "🍯",
+    "desc": "Tarta multicapa de galletas finas de miel caramelizada intercaladas con crema fresca ligeramente ácida.",
+    "ingredients": [
+      { "amount": 100, "unit": "g", "orig": "⅓ cup", "name": "miel de flores calentada con 100 g de mantequilla y 150 g de azúcar" },
+      { "amount": 6, "unit": "g", "orig": "1 ½ tsp", "name": "bicarbonato sódico y 3 huevos L" },
+      { "amount": 450, "unit": "g", "orig": "3 ½ cups", "name": "harina de trigo común" },
+      { "amount": 600, "unit": "g", "orig": "2 ½ cups", "name": "crème fraîche fría montada con 250 ml de nata para montar y 110 g de azúcar glas" }
+    ],
+    "steps": [
+      "Calienta en un cazo la miel, la mantequilla y el azúcar hasta que se fundan; añade el bicarbonato y remueve hasta que la mezcla espume y tome color caramelo.",
+      "Retira del fuego, deja templar 3 minutos e incorpora los 3 huevos batidos uno a uno sin dejar de remover.",
+      "Añade la harina tamizada poco a poco hasta formar una masa blanda y tibia; divide en 8 bolas iguales.",
+      "Estira cada bola muy fina sobre papel de horno recortando discos de 22 cm (guarda los recortes) y hornea cada disco a 180 °C durante 5 minutos.",
+      "Hornea también los recortes hasta dorar y tritúralos en polvo fino para decorar.",
+      "Monta la crème fraîche fría junto con la nata y el azúcar glas hasta obtener una crema firme.",
+      "Alterna los 8 discos con capas generosas de crema, cubre toda la tarta, reboza con las migas trituradas y refrigera al menos 6 horas para que se ablanden las capas."
+    ],
+    "subs": "La nata agria (smetana) se sustituye perfectamente por crème fraîche de supermercado en España.",
+    "tip": "Necesita varias horas de reposo en frío para que las galletas absorban humedad de la crema y se corten como un bizcocho."
+  },
+  {
+    "id": 65, "title": "Syrniki (Tortitas Eslavas de Requesón)", "country": "Ucrania", "type": "Galletas y Pequeños Dulces",
+    "activeMin": 20, "totalMin": 35, "timeCat": "fast", "diff": "Fácil", "yield": "10 tortitas",
+    "img": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=640&q=80", "emoji": "🥞",
+    "desc": "Tortitas gruesas doradas en sartén elaboradas con queso fresco escurrido, yema de huevo y vainilla.",
+    "ingredients": [
+      { "amount": 400, "unit": "g", "orig": "1 ¾ cups", "name": "queso quark espeso o requesón muy bien escurrido" },
+      { "amount": 1, "unit": "ud", "orig": "1 grande", "name": "yema de huevo L y 35 g de azúcar" },
+      { "amount": 50, "unit": "g", "orig": "6 tbsp", "name": "harina común (más extra para rebozar) y 1 cucharadita de vainilla" },
+      { "amount": 25, "unit": "g", "orig": "2 tbsp", "name": "mantequilla o aceite suave para dorar en sartén" }
+    ],
+    "steps": [
+      "Escurre el queso quark o requesón sobre gasa o colador fino 20 minutos para quitar el exceso de líquido.",
+      "Mezcla el queso con la yema, el azúcar, la vainilla y una pizca de sal trabajando con tenedor hasta alisar.",
+      "Incorpora los 50 g de harina formando una masa blanda.",
+      "Enharina la encimera, forma un cilindro con la masa, córtalo en 10 rodajas gruesas y aplástalas ligeramente dándoles forma redonda con un cuchillo.",
+      "Reboza suavemente en harina y cocina en sartén a fuego medio-bajo con mantequilla 3 minutos por lado hasta dorar."
+    ],
+    "subs": "Usa queso quark espeso o requesón seco de supermercado en España.",
+    "tip": "Cocínalos a fuego suave para que el interior quede cremoso sin quemar la corteza."
+  },
+  {
+    "id": 66, "title": "Kanelbullar (Bollos Trenzados Suecos de Canela)", "country": "Suecia", "type": "Bollería y Panes Dulces",
+    "activeMin": 40, "totalMin": 140, "timeCat": "long", "diff": "Media", "yield": "14 bollos",
+    "img": "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=640&q=80", "emoji": "🇸🇪",
+    "desc": "Nudos tradicionales suecos de masa aromatizada con cardamomo, canela y azúcar perlado.",
+    "ingredients": [
+      { "amount": 450, "unit": "g", "orig": "3 ½ cups", "name": "harina de fuerza" },
+      { "amount": 220, "unit": "ml", "orig": "1 cup", "name": "leche entera templada con 7 g de levadura seca y 65 g de azúcar" },
+      { "amount": 75, "unit": "g", "orig": "5 tbsp", "name": "mantequilla pomada y 5 g de cardamomo molido" },
+      { "amount": 80, "unit": "g", "orig": "5 ½ tbsp", "name": "mantequilla pomada mezclada con 90 g de azúcar moreno y 12 g de canela (relleno)" },
+      { "amount": 1, "unit": "ud", "orig": "1 grande", "name": "huevo batido y 30 g de azúcar perlado para decorar" }
+    ],
+    "steps": [
+      "Disuelve la levadura en la leche templada y deja reposar 8 minutos.",
+      "Amasa la harina de fuerza, los 65 g de azúcar, el cardamomo, una pizca de sal y la leche durante 5 minutos; incorpora los 75 g de mantequilla pomada y amasa 6 minutos más.",
+      "Deja levar tapada en bol engrasado durante 1 hora hasta duplicar volumen.",
+      "Estira en rectángulo de 45 x 30 cm, unta el relleno de mantequilla, azúcar moreno y canela y dobla la masa sobre sí misma en tres capas como un tríptico.",
+      "Corta 14 tiras de 2 cm, haz un corte longitudinal en cada tira dejando un extremo unido, retuerce y enróllalas formando un nudo.",
+      "Colócalos en bandeja, deja levar 35 minutos, pincela con huevo batido, espolvorea azúcar perlado y hornea a 210 °C durante 9–11 minutos."
+    ],
+    "subs": "El azúcar perlado sueco (pärlsocker) se vende en la tienda sueca de Ikea o puedes usar azúcar humedecido con unas gotas de agua.",
+    "tip": "Hornear a temperatura alta durante poco tiempo evita que se sequen."
+  },
+  {
+    "id": 67, "title": "Kladdkaka (Tarta Sueca Pegajosa de Chocolate)", "country": "Suecia", "type": "Tartas y Pasteles",
+    "activeMin": 10, "totalMin": 35, "timeCat": "fast", "diff": "Fácil", "yield": "8 porciones (22 cm)",
+    "img": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=640&q=80", "emoji": "🍫",
+    "desc": "Tarta escandinava ultrarrápida sin levadura con exterior crujiente e interior fundente de cacao.",
+    "ingredients": [
+      { "amount": 100, "unit": "g", "orig": "7 tbsp", "name": "mantequilla derretida templada" },
+      { "amount": 2, "unit": "ud", "orig": "2 grandes", "name": "huevos L y 200 g de azúcar blanco" },
+      { "amount": 90, "unit": "g", "orig": "¾ cup", "name": "harina común, 35 g de cacao puro, 1 cucharadita de vainilla y pizca de sal" }
+    ],
+    "steps": [
+      "Precalienta el horno a 175 °C y engrasa con mantequilla un molde desmontable de 22 cm espolvoreándolo con un poco de cacao o pan rallado.",
+      "Mezcla en un bol los 2 huevos con los 200 g de azúcar usando cuchara o espátula (sin montar aire para que quede densa).",
+      "Añade la mantequilla derretida templada y la vainilla.",
+      "Tamiza la harina, el cacao puro y la sal e intégralos suavemente hasta obtener una masa homogénea.",
+      "Vierte en el molde y hornea exactamente 16–18 minutos: los bordes deben estar firmes y el centro aún tembloroso.",
+      "Deja enfriar por completo antes de desmoldar y espolvorea azúcar glas."
+    ],
+    "subs": "Todos los ingredientes son básicos en España.",
+    "tip": "Es fundamental no batir aire en los huevos ni pasarse de 18 minutos de horno."
+  },
+  {
+    "id": 68, "title": "Pasteis de Feijão (Pastelitos Portugueses de Almendra)", "country": "Portugal", "type": "Tartas y Pasteles",
+    "activeMin": 30, "totalMin": 55, "timeCat": "medium", "diff": "Media", "yield": "12 tartaletas",
+    "img": "https://images.unsplash.com/photo-1584947897558-4e06f10324e8?auto=format&fit=crop&w=640&q=80", "emoji": "🥧",
+    "desc": "Tartaletas tradicionales de Torres Vedras con masa crujiente y relleno cremoso de alubia blanca, almendra y yemas.",
+    "ingredients": [
+      { "amount": 1, "unit": "ud", "orig": "1 lámina", "name": "masa quebrada o brisa refrigerada (para forrar 12 moldes)" },
+      { "amount": 150, "unit": "g", "orig": "¾ cup", "name": "alubia blanca cocida bien escurrida y triturada en puré fino" },
+      { "amount": 100, "unit": "g", "orig": "1 cup", "name": "almendra cruda molida fina" },
+      { "amount": 220, "unit": "g", "orig": "1 cup + 2 tbsp", "name": "azúcar hervido con 100 ml de agua (almíbar) y 6 yemas de huevo L" }
+    ],
+    "steps": [
+      "Forra 12 moldes individuales de tartaleta o magdalenas con discos de masa quebrada y pincha el fondo.",
+      "Hierve el agua con el azúcar durante 4 minutos hasta lograr un almíbar a punto de hebra fina; retira del fuego.",
+      "Incorpora al almíbar el puré fino de alubia blanca y la almendra molida mezclando bien.",
+      "Cuando la mezcla esté templada, añade las 6 yemas batidas removiendo con varillas.",
+      "Rellena las tartaletas hasta el borde y hornea a 190 °C durante 18–20 minutos hasta que doren por encima."
+    ],
+    "subs": "Usa alubia blanca cocida en conserva bien lavada y escurrida de cualquier supermercado español.",
+    "tip": "La alubia blanca aporta una cremosidad neutra extraordinaria que realza el sabor de la almendra."
+  },
+  {
+    "id": 69, "title": "Tarta de Queso La Viña (Estilo Donostiarra)", "country": "España", "type": "Tartas y Pasteles",
+    "activeMin": 15, "totalMin": 55, "timeCat": "medium", "diff": "Fácil", "yield": "10 porciones (22 cm)",
+    "img": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=640&q=80", "emoji": "🧀",
+    "desc": "Tarta de queso cremosa sin base de galleta con superficie tostada y corazón fundente.",
+    "ingredients": [
+      { "amount": 600, "unit": "g", "orig": "2 ½ cups", "name": "queso crema tipo Philadelphia a temperatura ambiente" },
+      { "amount": 220, "unit": "g", "orig": "1 cup + 2 tbsp", "name": "azúcar blanco" },
+      { "amount": 4, "unit": "ud", "orig": "4 grandes", "name": "huevos L" },
+      { "amount": 300, "unit": "ml", "orig": "1 ¼ cups", "name": "nata líquida para montar (35% MG) y 20 g de harina común tamizada" }
+    ],
+    "steps": [
+      "Precalienta el horno a 210 °C y forra un molde desmontable de 22 cm con una hoja grande de papel de horno previamente arrugado y mojado para adaptarlo a las paredes.",
+      "Bate el queso crema con el azúcar en un bol amplio hasta que quede liso.",
+      "Incorpora los 4 huevos de uno en uno mezclando suavemente.",
+      "Vierte la nata líquida y tamiza encima los 20 g de harina integrando hasta lograr una crema fluida sin grumos.",
+      "Vuelca en el molde y hornea a 210 °C durante 35–40 minutos hasta que esté muy dorada por fuera pero tiemble como un flan en el centro.",
+      "Deja enfriar por completo a temperatura ambiente antes de desmoldar."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "No la metas en la nevera recién hecha; reposar a temperatura ambiente mantiene su textura cremosa."
+  },
+  {
+    "id": 70, "title": "Leche Frita Tradicional con Azúcar y Canela", "country": "España", "type": "Postres de Cuchara y Sin Horno",
+    "activeMin": 30, "totalMin": 150, "timeCat": "long", "diff": "Media", "yield": "12 cuadrados",
+    "img": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=640&q=80", "emoji": "🥛",
+    "desc": "Porciones tiernas de crema espesa de leche aromatizada con canela y limón, rebozadas y fritas.",
+    "ingredients": [
+      { "amount": 600, "unit": "ml", "orig": "2 ½ cups", "name": "leche entera infusionada con 1 rama de canela y piel de limón" },
+      { "amount": 85, "unit": "g", "orig": "⅔ cup", "name": "maicena (almidón de maíz) y 90 g de azúcar blanco" },
+      { "amount": 2, "unit": "ud", "orig": "2 grandes", "name": "huevos L batidos y 60 g de harina común (para rebozar)" },
+      { "amount": 350, "unit": "ml", "orig": "1 ½ cups", "name": "aceite suave para freír y 80 g de azúcar con 8 g de canela molida" }
+    ],
+    "steps": [
+      "Disuelve la maicena y el azúcar en 150 ml de leche fría; calienta el resto de la leche con la canela y el limón hasta hervir y deja infusionar 10 minutos.",
+      "Cuela la leche caliente sobre la mezcla de maicena removiendo con varillas y devuelve al cazo a fuego medio.",
+      "Cuece sin dejar de remover durante 5–6 minutos hasta obtener una crema muy espesa y brillante.",
+      "Vierte en una fuente rectangular engrasada formando una capa de 2 cm, tapa a piel con film y refrigera al menos 2 horas.",
+      "Corta la masa cuajada en cuadrados, pásalos primero por harina y luego por huevo batido.",
+      "Fríe en aceite caliente a 180 °C 1,5 minutos por lado hasta dorar, escurre sobre papel y reboza en azúcar y canela."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "Untar la fuente con unas gotas de aceite suave antes de verter la crema facilita desmoldar los cuadrados sin que se rompan."
+  },
+  {
+    "id": 71, "title": "Tarta Tatín de Manzana Caramelizada", "country": "Francia", "type": "Tartas y Pasteles",
+    "activeMin": 30, "totalMin": 70, "timeCat": "medium", "diff": "Media", "yield": "8 porciones (24 cm)",
+    "img": "https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?auto=format&fit=crop&w=640&q=80", "emoji": "🍏",
+    "desc": "Tarta invertida francesa con manzanas tiernas cocidas en caramelo de mantequilla bajo una capa crujiente de hojaldre.",
+    "ingredients": [
+      { "amount": 1000, "unit": "g", "orig": "6–7 manzanas", "name": "manzanas Golden o Reineta peladas, descorazonadas y cortadas en cuartos" },
+      { "amount": 120, "unit": "g", "orig": "⅔ cup", "name": "azúcar blanco y 75 g de mantequilla sin sal" },
+      { "amount": 1, "unit": "ud", "orig": "1 lámina redonda", "name": "masa de hojaldre o masa quebrada de mantequilla" }
+    ],
+    "steps": [
+      "Funde el azúcar con la mantequilla directamente en una sartén apta para horno (o molde metálico) de 24 cm a fuego medio hasta lograr un caramelo dorado.",
+      "Retira del fuego y coloca los cuartos de manzana muy apretados y de pie formando círculos concéntricos.",
+      "Vuelve a poner al fuego medio 10 minutos para que las manzanas suelten su jugo y se caramelicen.",
+      "Cubre las manzanas con el disco de hojaldre remetiéndolo hacia dentro por los bordes y haz tres pequeños cortes arriba para que salga el vapor.",
+      "Hornea a 190 °C durante 25–30 minutos hasta que el hojaldre esté dorado y crujiente.",
+      "Deja reposar 10 minutos fuera del horno y voltea con decisión sobre un plato amplio antes de que enfríe el caramelo."
+    ],
+    "subs": "Todos los ingredientes son habituales en España.",
+    "tip": "Colocar las manzanas muy apretadas compensa la reducción de volumen que sufren al cocerse."
+  },
+  {
+    "id": 72, "title": "Profiteroles Rellenos de Nata con Chocolate Caliente", "country": "Francia", "type": "Bollería y Panes Dulces",
+    "activeMin": 40, "totalMin": 70, "timeCat": "medium", "diff": "Media", "yield": "18 profiteroles",
+    "img": "https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=640&q=80", "emoji": "🍫",
+    "desc": "Bocados huecos de pasta choux rellenos de nata montada avainillada y bañados en salsa tibia de chocolate.",
+    "ingredients": [
+      { "amount": 125, "unit": "ml", "orig": "½ cup", "name": "agua y 125 ml de leche entera hervidos con 100 g de mantequilla" },
+      { "amount": 150, "unit": "g", "orig": "1 ¼ cups", "name": "harina común tamizada y 4 huevos L batidos" },
+      { "amount": 400, "unit": "ml", "orig": "1 ¾ cups", "name": "nata para montar (35% MG) fría montada con 45 g de azúcar glas" },
+      { "amount": 150, "unit": "g", "orig": "5 ¼ oz", "name": "chocolate negro 70% fundido con 150 ml de nata líquida (salsa)" }
+    ],
+    "steps": [
+      "Lleva a ebullición el agua, la leche, la mantequilla en dados y una pizca de sal.",
+      "Retira del fuego, añade la harina tamizada de golpe y remueve con espátula hasta formar una bola; seca 1 minuto al fuego suave.",
+      "Deja templar 5 minutos e integra los huevos batidos poco a poco hasta obtener una pasta brillante que caiga en pico.",
+      "Forma 18 montoncitos de 3,5 cm sobre bandeja con papel de horno y baja los picos con el dedo humedecido.",
+      "Hornea a 190 °C durante 22–25 minutos sin abrir el horno hasta que estén dorados y ligeros.",
+      "Deja enfriar sobre rejilla, haz un pequeño corte en la base, rellena con nata montada usando manga pastelera y sirve con la salsa caliente de chocolate."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "No abras la puerta del horno durante los primeros 20 minutos para que el vapor interior infle las piezas."
+  },
+  {
+    "id": 73, "title": "Gofres Belgas de Lieja (Con Azúcar Perlado)", "country": "Bélgica", "type": "Bollería y Panes Dulces",
+    "activeMin": 30, "totalMin": 110, "timeCat": "long", "diff": "Media", "yield": "10 gofres",
+    "img": "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=640&q=80", "emoji": "🧇",
+    "desc": "Gofres densos de masa fermentada con trozos de azúcar caramelizado crujiente en su interior.",
+    "ingredients": [
+      { "amount": 350, "unit": "g", "orig": "2 ¾ cups", "name": "harina de fuerza" },
+      { "amount": 120, "unit": "ml", "orig": "½ cup", "name": "leche entera templada con 15 g de levadura fresca y 30 g de azúcar moreno" },
+      { "amount": 2, "unit": "ud", "orig": "2 grandes", "name": "huevos L y 140 g de mantequilla pomada" },
+      { "amount": 140, "unit": "g", "orig": "¾ cup", "name": "azúcar perlado grueso" }
+    ],
+    "steps": [
+      "Disuelve la levadura fresca en la leche templada con el azúcar moreno y reposa 10 minutos.",
+      "Amasa la harina de fuerza, los huevos, la leche y una pizca de sal durante 6 minutos; incorpora la mantequilla pomada poco a poco y amasa 6 minutos más.",
+      "Deja fermentar tapada 1 hora hasta duplicar su volumen.",
+      "Vuelca la masa sobre la encimera e integra el azúcar perlado amasando suavemente 1 minuto para repartirlo.",
+      "Divide en 10 bolas de unos 85 g y deja reposar 15 minutos.",
+      "Cocina cada bola en gofrera caliente engrasada durante 3–4 minutos hasta que el azúcar caramelice en dorado oscuro."
+    ],
+    "subs": "Si no encuentras azúcar perlado grueso, machaca terrones de azúcar blanco en trozos de 4 mm.",
+    "tip": "Limpia las placas de la gofrera con papel de cocina tras cada tanda para retirar el caramelo fundido."
+  },
+  {
+    "id": 74, "title": "Speculoos (Galletas Belgas Especiadas)", "country": "Bélgica", "type": "Galletas y Pequeños Dulces",
+    "activeMin": 20, "totalMin": 90, "timeCat": "long", "diff": "Fácil", "yield": "24 galletas",
+    "img": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=640&q=80", "emoji": "🍪",
+    "desc": "Galletas finas y muy crujientes de azúcar moreno oscuro con canela, jengibre, nuez moscada y clavo.",
+    "ingredients": [
+      { "amount": 250, "unit": "g", "orig": "2 cups", "name": "harina común con 4 g de levadura química" },
+      { "amount": 125, "unit": "g", "orig": "9 tbsp", "name": "mantequilla pomada batida con 150 g de azúcar moreno oscuro (muscovado)" },
+      { "amount": 30, "unit": "ml", "orig": "2 tbsp", "name": "leche entera" },
+      { "amount": 10, "unit": "g", "orig": "3 tsp", "name": "mezcla de especias (6 g canela, 2 g jengibre, 1 g nuez moscada, 1 g clavo)" }
+    ],
+    "steps": [
+      "Bate la mantequilla pomada con el azúcar moreno oscuro durante 3 minutos hasta lograr una crema homogénea.",
+      "Añade la leche y todas las especias molidas mezclando bien.",
+      "Incorpora la harina tamizada con la levadura química y una pizca de sal hasta unir la masa.",
+      "Envuelve en film, aplasta en disco y refrigera al menos 1 hora.",
+      "Estira la masa a 3 mm de grosor, corta rectángulos o formas y hornea a 175 °C durante 12–14 minutos; terminan de ponerse crujientes al enfriar."
+    ],
+    "subs": "El azúcar moreno oscuro húmedo (muscovado o panela) aporta el sabor acaramelado típico.",
+    "tip": "Al salir del horno parecerán ligeramente blandas, pero endurecen al enfriar sobre rejilla."
+  },
+  {
+    "id": 75, "title": "Cannelloni / Bomboloni Italianos de Crema", "country": "Italia", "type": "Bollería y Panes Dulces",
+    "activeMin": 40, "totalMin": 145, "timeCat": "long", "diff": "Media", "yield": "12 bomboloni",
+    "img": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=640&q=80", "emoji": "🇮🇹",
+    "desc": "Berlinesas italianas aromatizadas con ralladura de naranja y limón rellenas de crema pastelera.",
+    "ingredients": [
+      { "amount": 450, "unit": "g", "orig": "3 ½ cups", "name": "harina de fuerza" },
+      { "amount": 180, "unit": "ml", "orig": "¾ cup", "name": "leche entera templada con 15 g de levadura fresca y 55 g de azúcar" },
+      { "amount": 2, "unit": "ud", "orig": "2 grandes", "name": "huevos L, ralladura de 1 naranja y 60 g de mantequilla pomada" },
+      { "amount": 400, "unit": "g", "orig": "1 ¾ cups", "name": "crema pastelera fría y 80 g de azúcar fino para rebozar" }
+    ],
+    "steps": [
+      "Disuelve la levadura fresca en la leche templada y reposa 10 minutos.",
+      "Amasa la harina, el azúcar, los huevos, la ralladura de naranja y la leche 6 minutos; añade la mantequilla pomada y amasa 8 minutos más.",
+      "Deja fermentar tapada 1 hora hasta duplicar su tamaño.",
+      "Estira la masa a 1,5 cm de grosor, corta discos de 7 cm y colócalos sobre cuadros de papel de horno.",
+      "Deja levar 40 minutos más hasta que estén muy esponjosos.",
+      "Fríe en aceite suave a 165 °C 2 minutos por cada lado, escurre, reboza en azúcar y rellena con crema pastelera."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "Controlar que el aceite no pase de 170 °C evita que queden crudos por dentro."
+  },
+  {
+    "id": 76, "title": "Crostata Italiana de Mermelada de Albaricoque", "country": "Italia", "type": "Tartas y Pasteles",
+    "activeMin": 25, "totalMin": 80, "timeCat": "medium", "diff": "Fácil", "yield": "8 porciones (24 cm)",
+    "img": "https://images.unsplash.com/photo-1562007908-17c67e878c88?auto=format&fit=crop&w=640&q=80", "emoji": "🍑",
+    "desc": "Tarta clásica italiana de masa frolla quebrada con ralladura de limón y enrejado sobre mermelada.",
+    "ingredients": [
+      { "amount": 300, "unit": "g", "orig": "2 ½ cups", "name": "harina común con 4 g de levadura química" },
+      { "amount": 130, "unit": "g", "orig": "9 tbsp", "name": "mantequilla fría en dados y 110 g de azúcar glas" },
+      { "amount": 1, "unit": "ud", "orig": "1 + 1 yema", "name": "huevo entero L más 1 yema y ralladura de 1 limón" },
+      { "amount": 320, "unit": "g", "orig": "1 cup", "name": "mermelada espesa de albaricoque o ciruela" }
+    ],
+    "steps": [
+      "Frota la mantequilla fría con la harina, la levadura química, el azúcar glas y una pizca de sal hasta lograr migas finas.",
+      "Añade el huevo, la yema y la ralladura de limón y une la masa rápidamente sin amasar.",
+      "Envuelve en film y refrigera 30 minutos.",
+      "Estira dos tercios de la masa a 4 mm, forra un molde de tarta de 24 cm y rellena con la mermelada.",
+      "Forma tiras con el resto de la masa para hacer un enrejado romboidal encima y hornea a 180 °C durante 30–35 minutos."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "Si la mermelada es muy líquida, mézclala con una cucharada de galleta triturada para que no hierva ni se salga."
+  },
+  {
+    "id": 77, "title": "Zuppa Inglese (Trifle Italiano de Crema y Alchermes)", "country": "Italia", "type": "Postres de Cuchara y Sin Horno",
+    "activeMin": 30, "totalMin": 180, "timeCat": "long", "diff": "Fácil", "yield": "8 raciones",
+    "img": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=640&q=80", "emoji": "🍨",
+    "desc": "Postre en capas de bizcochos calados en licor rojo aromático intercalados con crema pastelera de vainilla y chocolate.",
+    "ingredients": [
+      { "amount": 200, "unit": "g", "orig": "20 unidades", "name": "bizcochos de soletilla (savoiardi)" },
+      { "amount": 500, "unit": "ml", "orig": "2 cups + 1 tbsp", "name": "crema pastelera dividida en dos (a una mitad fundir 60 g de chocolate negro)" },
+      { "amount": 150, "unit": "ml", "orig": "⅔ cup", "name": "licor dulce rojo (o almíbar de frutos rojos con un toque de canela y ron)" }
+    ],
+    "steps": [
+      "Prepara la crema pastelera y, mientras sigue caliente, divide en dos boles; en uno de ellos funde los 60 g de chocolate negro troceado.",
+      "Deja enfriar ambas cremas tapadas a piel con film.",
+      "Humedece ligeramente los bizcochos de soletilla en el licor o almíbar aromático y cubre el fondo de una fuente de cristal.",
+      "Extiende encima la crema de chocolate, coloca otra capa de bizcochos humedecidos y termina con la crema pastelera de vainilla.",
+      "Refrigera un mínimo de 3 horas antes de servir."
+    ],
+    "subs": "El licor italiano Alchermes se sustituye en España por un almíbar ligero de granadina o frambuesa con canela y un chorrito de ron.",
+    "tip": "Montarlo en una fuente transparente permite lucir el contraste de colores entre capas."
+  },
+  {
+    "id": 78, "title": "Tres Leches de Dulce de Leche (Chajá / Uruguayo)", "country": "Uruguay", "type": "Tartas y Pasteles",
+    "activeMin": 35, "totalMin": 180, "timeCat": "long", "diff": "Media", "yield": "10 porciones (22 cm)",
+    "img": "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=640&q=80", "emoji": "🇺🇾",
+    "desc": "Bizcocho esponjoso relleno de nata montada, dulce de leche, melocotón en almíbar y merengue crujiente.",
+    "ingredients": [
+      { "amount": 4, "unit": "ud", "orig": "4 grandes", "name": "huevos montados con 120 g de azúcar y 120 g de harina común" },
+      { "amount": 350, "unit": "ml", "orig": "1 ½ cups", "name": "nata para montar (35% MG) fría montada con 40 g de azúcar glas" },
+      { "amount": 250, "unit": "g", "orig": "¾ cup", "name": "dulce de leche repostero y 200 g de melocotón en almíbar picado (reserva 100 ml de almíbar)" },
+      { "amount": 80, "unit": "g", "orig": "1 cup", "name": "discos de merengue seco desmenuzados" }
+    ],
+    "steps": [
+      "Monta los 4 huevos con los 120 g de azúcar 8 minutos, integra la harina tamizada y hornea en molde de 22 cm a 180 °C durante 25 minutos.",
+      "Corta el bizcocho frío en 3 discos horizontales.",
+      "Coloca el primer disco, cala con almíbar del melocotón, unta una capa de dulce de leche y cubre con nata montada.",
+      "Pon el segundo disco calado, reparte nata montada, trozos de melocotón en almíbar y merengue seco troceado.",
+      "Tapa con el tercer disco, cubre toda la tarta con el resto de nata y reboza exteriormente con más merengue seco desmenuzado."
+    ],
+    "subs": "Los suspiros o merengues secos se venden en panaderías y supermercados en España.",
+    "tip": "Añade el merengue triturado justo antes de servir para que conserve su contraste crujiente."
+  },
+  {
+    "id": 79, "title": "Suspiro a la Limeña Peruano", "country": "Perú", "type": "Postres de Cuchara y Sin Horno",
+    "activeMin": 30, "totalMin": 120, "timeCat": "long", "diff": "Media", "yield": "6 copas",
+    "img": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=640&q=80", "emoji": "🇵🇪",
+    "desc": "Crema espesa y aterciopelada de manjar blanco cocido con yemas coronada con merengue perfumado al oporto.",
+    "ingredients": [
+      { "amount": 395, "unit": "g", "orig": "1 lata", "name": "leche condensada cocida a fuego bajo con 350 ml de leche evaporada" },
+      { "amount": 4, "unit": "ud", "orig": "4 grandes", "name": "yemas de huevo L y 1 cucharadita de esencia de vainilla" },
+      { "amount": 3, "unit": "ud", "orig": "3 grandes", "name": "claras de huevo montadas con almíbar de 150 g de azúcar y 60 ml de vino Oporto" },
+      { "amount": 5, "unit": "g", "orig": "1 tsp", "name": "canela en polvo para espolvorear" }
+    ],
+    "steps": [
+      "Pon en una cazuela de fondo grueso la leche condensada y la leche evaporada a fuego medio-bajo removiendo constantemente con cuchara de madera durante 20 minutos hasta que espese y tome color caramelo claro.",
+      "Retira del fuego, deja templar 3 minutos e incorpora las 4 yemas batidas de una en una removiendo rápido; devuelve 1 minuto al fuego suave sin hervir y añade la vainilla.",
+      "Reparte el manjar blanco en 6 copas y deja enfriar por completo.",
+      "Hierve el vino Oporto con los 150 g de azúcar hasta lograr un almíbar a punto de bola blanda (118 °C).",
+      "Monta las 3 claras a punto de nieve y vierte el almíbar de oporto en hilo fino sin dejar de batir hasta enfriar el merengue.",
+      "Corona cada copa con el merengue y espolvorea canela molida."
+    ],
+    "subs": "Todos los ingredientes (leche evaporada, condensada y Oporto) son habituales en España.",
+    "tip": "Remover continuamente el manjar evita que se agarre al fondo de la cazuela."
+  },
+  {
+    "id": 80, "title": "Pie de Limón y Merengue (Lemon Meringue Pie)", "country": "Estados Unidos", "type": "Tartas y Pasteles",
+    "activeMin": 40, "totalMin": 140, "timeCat": "long", "diff": "Media", "yield": "8 porciones (22 cm)",
+    "img": "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=640&q=80", "emoji": "🍋",
+    "desc": "Base crujiente de masa quebrada rellena de crema ácida de limón y cubierta de merengue tostado.",
+    "ingredients": [
+      { "amount": 1, "unit": "ud", "orig": "1 lámina", "name": "masa quebrada horneada en blanco en molde de 22 cm" },
+      { "amount": 160, "unit": "ml", "orig": "⅔ cup", "name": "zumo de limón recién exprimido y ralladura de 2 limones" },
+      { "amount": 4, "unit": "ud", "orig": "4 grandes", "name": "huevos separados (yemas para la crema; claras para el merengue)" },
+      { "amount": 180, "unit": "g", "orig": "¾ cup + 2 tbsp", "name": "azúcar blanco, 45 g de maicena, 350 ml de agua y 40 g de mantequilla (crema)" },
+      { "amount": 160, "unit": "g", "orig": "¾ cup", "name": "azúcar blanco (para montar las 4 claras del merengue)" }
+    ],
+    "steps": [
+      "Forra un molde de tartaleta de 22 cm con la masa quebrada, pincha, cubre con papel y legumbres secas y hornea en blanco 18 minutos a 180 °C.",
+      "Mezcla en un cazo los 180 g de azúcar, la maicena, el agua, el zumo y la ralladura de limón y lleva a ebullición removiendo hasta que espese y quede translúcido.",
+      "Retira del fuego, integra las 4 yemas batidas poco a poco, cuece 1 minuto más a fuego suave e incorpora la mantequilla.",
+      "Vierte la crema de limón caliente sobre la base horneada.",
+      "Monta las 4 claras con los 160 g de azúcar hasta lograr un merengue firme y brillante, cubre la tarta sellando los bordes contra la masa y dora con soplete o grill 3 minutos."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "Poner el merengue mientras la crema de limón sigue caliente evita que se forme agua entre ambas capas."
+  },
+  {
+    "id": 81, "title": "Galletas de Avena, Pasas y Canela", "country": "Estados Unidos", "type": "Galletas y Pequeños Dulces",
+    "activeMin": 15, "totalMin": 35, "timeCat": "fast", "diff": "Fácil", "yield": "16 galletas",
+    "img": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=640&q=80", "emoji": "🌾",
+    "desc": "Galletas rústicas tiernas y aromáticas cargadas de copos de avena suave, pasas jugosas y canela.",
+    "ingredients": [
+      { "amount": 115, "unit": "g", "orig": "½ cup", "name": "mantequilla pomada batida con 110 g de azúcar moreno y 50 g de azúcar blanco" },
+      { "amount": 1, "unit": "ud", "orig": "1 grande", "name": "huevo L y 1 cucharadita de esencia de vainilla" },
+      { "amount": 130, "unit": "g", "orig": "1 cup", "name": "harina común, 3 g de bicarbonato sódico y 5 g de canela" },
+      { "amount": 160, "unit": "g", "orig": "1 ¾ cups", "name": "copos de avena finos y 90 g de pasas sultanas" }
+    ],
+    "steps": [
+      "Bate la mantequilla pomada con ambos azúcares durante 2 minutos hasta obtener una crema suave.",
+      "Añade el huevo y la vainilla mezclando bien.",
+      "Tamiza la harina con el bicarbonato, la canela y una pizca de sal e intégralos con espátula.",
+      "Añade los copos de avena y las pasas sultanas mezclando lo justo.",
+      "Forma 16 montoncitos separados en bandeja con papel de horno y hornea a 180 °C durante 11–13 minutos hasta que doren los bordes."
+    ],
+    "subs": "Todos los ingredientes son habituales en España.",
+    "tip": "Usa copos de avena finos (suaves) para que las galletas queden tiernas y cohesionadas."
+  },
+  {
+    "id": 82, "title": "Tarta Banoffee (Plátano, Toffee y Nata)", "country": "Reino Unido", "type": "Tartas y Pasteles",
+    "activeMin": 20, "totalMin": 140, "timeCat": "long", "diff": "Fácil", "yield": "8 porciones (22 cm)",
+    "img": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=640&q=80", "emoji": "🍌",
+    "desc": "Tarta sin horno de base crujiente de galleta, dulce de leche espeso, rodajas de plátano y nube de nata montada.",
+    "ingredients": [
+      { "amount": 220, "unit": "g", "orig": "1 ¾ cups", "name": "galletas tipo Digestive trituradas mezcladas con 100 g de mantequilla derretida" },
+      { "amount": 350, "unit": "g", "orig": "1 ¼ cups", "name": "dulce de leche repostero espeso" },
+      { "amount": 3, "unit": "ud", "orig": "3 medianos", "name": "plátanos maduros firmes cortados en rodajas" },
+      { "amount": 350, "unit": "ml", "orig": "1 ½ cups", "name": "nata para montar (35% MG) fría montada con 30 g de azúcar glas y virutas de chocolate" }
+    ],
+    "steps": [
+      "Mezcla las galletas trituradas con la mantequilla derretida, presiona en el fondo y paredes de un molde desmontable de 22 cm y refrigera 40 minutos.",
+      "Extiende el dulce de leche repostero de forma uniforme sobre la base fría de galleta.",
+      "Coloca encima las rodajas de plátano cubriendo toda la superficie.",
+      "Corona con la nata montada firme formando ondas y espolvorea virutas de chocolate negro o cacao puro."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "Usa plátanos en su punto justo de maduración (sin estar blandos) para que mantengan su forma al cortar."
+  },
+  {
+    "id": 83, "title": "Victoria Sponge Cake (Bizcocho Inglés de Fresa)", "country": "Reino Unido", "type": "Tartas y Pasteles",
+    "activeMin": 25, "totalMin": 55, "timeCat": "medium", "diff": "Fácil", "yield": "8 porciones (20 cm)",
+    "img": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=640&q=80", "emoji": "🇬🇧",
+    "desc": "Doble bizcocho clásico de mantequilla relleno de mermelada de fresa y nata montada con azúcar glas.",
+    "ingredients": [
+      { "amount": 200, "unit": "g", "orig": "1 ¾ sticks", "name": "mantequilla pomada a temperatura ambiente" },
+      { "amount": 200, "unit": "g", "orig": "1 cup", "name": "azúcar blanco fino" },
+      { "amount": 4, "unit": "ud", "orig": "4 medianos", "name": "huevos M a temperatura ambiente (pesar unos 200 g)" },
+      { "amount": 200, "unit": "g", "orig": "1 ⅔ cups", "name": "harina de repostería tamizada con 8 g de levadura química" },
+      { "amount": 180, "unit": "g", "orig": "⅔ cup", "name": "mermelada de fresa y 250 ml de nata montada" }
+    ],
+    "steps": [
+      "Bate la mantequilla pomada con el azúcar durante 4 minutos hasta lograr una crema muy pálida y esponjosa.",
+      "Añade los huevos de uno en uno incorporando una cucharada de harina con el último para evitar que se corte.",
+      "Tamiza el resto de la harina con la levadura química e intégrala suavemente con espátula.",
+      "Reparte la masa a partes iguales en dos moldes de 20 cm forrados y hornea a 180 °C durante 20–22 minutos.",
+      "Deja enfriar sobre rejilla, unta un bizcocho con mermelada de fresa, cubre con nata montada, coloca el segundo bizcocho encima y espolvorea azúcar glas."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "La regla tradicional del Victoria Sponge es pesar los huevos con cáscara y usar exactamente el mismo peso en mantequilla, azúcar y harina."
+  },
+  {
+    "id": 84, "title": "Millefoglie / Napolitanas de Crema y Chocolate", "country": "España", "type": "Bollería y Panes Dulces",
+    "activeMin": 25, "totalMin": 50, "timeCat": "fast", "diff": "Fácil", "yield": "8 napolitanas",
+    "img": "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=640&q=80", "emoji": "🥐",
+    "desc": "Piezas crujientes de hojaldre rellenas de crema pastelera o chocolate fundido con cobertura brillante.",
+    "ingredients": [
+      { "amount": 1, "unit": "ud", "orig": "1 lámina", "name": "masa de hojaldre rectangular de mantequilla" },
+      { "amount": 300, "unit": "g", "orig": "1 ¼ cups", "name": "crema pastelera espesa fría (o 160 g de chocolate negro en tabletas)" },
+      { "amount": 1, "unit": "ud", "orig": "1 grande", "name": "huevo batido para pincelar y 30 g de fideos de chocolate" }
+    ],
+    "steps": [
+      "Extiende la lámina de hojaldre fría y córtala en 8 rectángulos iguales.",
+      "Coloca una tira generosa de crema pastelera espesa (o dos onzas de chocolate) en el centro de cada rectángulo.",
+      "Dobla un extremo del hojaldre sobre el relleno, pincela el borde opuesto con huevo batido y cierra dejando el pliegue hacia abajo.",
+      "Coloca en bandeja con papel, pincela toda la superficie con huevo batido, espolvorea fideos de chocolate y hornea a 200 °C durante 16–18 minutos."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "Trabaja el hojaldre siempre muy frío de la nevera para que suba bien laminado."
+  },
+  {
+    "id": 85, "title": "Bica Blanca de Laza (Bizcocho de Claras Gallego)", "country": "España", "type": "Bizcochos y Masas Horneadas",
+    "activeMin": 25, "totalMin": 60, "timeCat": "medium", "diff": "Fácil", "yield": "10 porciones",
+    "img": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=640&q=80", "emoji": "☁️",
+    "desc": "Bizcocho blanco muy esponjoso elaborado exclusivamente con claras montadas, nata y costra de azúcar.",
+    "ingredients": [
+      { "amount": 6, "unit": "ud", "orig": "6 grandes", "name": "claras de huevo L a temperatura ambiente" },
+      { "amount": 220, "unit": "g", "orig": "1 cup + 2 tbsp", "name": "azúcar blanco (más 30 g extra para espolvorear)" },
+      { "amount": 200, "unit": "ml", "orig": "¾ cup + 1 tbsp", "name": "nata líquida para montar (35% MG) fría" },
+      { "amount": 180, "unit": "g", "orig": "1 ½ cups", "name": "harina de repostería tamizada y ralladura de 1 limón" }
+    ],
+    "steps": [
+      "Monta los 200 ml de nata fría hasta que esté semimontada y reserva en la nevera.",
+      "Monta las 6 claras con una pizca de sal añadiendo los 220 g de azúcar poco a poco hasta lograr un merengue firme y brillante.",
+      "Incorpora la nata semimontada y la ralladura de limón al merengue con movimientos envolventes suaves.",
+      "Tamiza la harina en dos tandas e intégrala sin bajar el aire.",
+      "Vuelca en un molde rectangular forrado, espolvorea los 30 g de azúcar por encima y hornea a 175 °C durante 35–40 minutos."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "Es una receta ideal para aprovechar claras sobrantes de flanes o crema pastelera."
+  },
+  {
+    "id": 86, "title": "Tres Leches de Café Moka", "country": "México", "type": "Tartas y Pasteles",
+    "activeMin": 30, "totalMin": 210, "timeCat": "long", "diff": "Fácil", "yield": "12 porciones",
+    "img": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=640&q=80", "emoji": "☕",
+    "desc": "Bizcocho ligero de cacao calado en tres leches con café expreso y cubierto de crema chantilly.",
+    "ingredients": [
+      { "amount": 5, "unit": "ud", "orig": "5 grandes", "name": "huevos separados montados con 150 g de azúcar, 125 g de harina y 25 g de cacao puro" },
+      { "amount": 350, "unit": "g", "orig": "1 lata", "name": "leche condensada mezclada con 300 ml de leche evaporada, 150 ml de nata y 100 ml de café expreso fuerte" },
+      { "amount": 300, "unit": "ml", "orig": "1 ¼ cups", "name": "nata montada y cacao puro en polvo para decorar" }
+    ],
+    "steps": [
+      "Monta las claras a punto de nieve con el azúcar, añade las yemas y después la harina tamizada junto con el cacao puro.",
+      "Hornea en fuente rectangular honda a 180 °C durante 25 minutos.",
+      "Pincha el bizcocho tibio con tenedor y báñalo lentamente con la mezcla fría de las tres leches y el café expreso.",
+      "Refrigera mínimo 3 horas, cubre con nata montada y espolvorea cacao."
+    ],
+    "subs": "Todos los ingredientes se encuentran en cualquier supermercado español.",
+    "tip": "Usa café expreso recién hecho y frío para aportar aroma intenso sin diluir demasiado la crema."
+  },
+  {
+    "id": 87, "title": "Galletas Sablés Bretonas de Mantequilla Salada", "country": "Francia", "type": "Galletas y Pequeños Dulces",
+    "activeMin": 20, "totalMin": 85, "timeCat": "long", "diff": "Fácil", "yield": "16 galletas gruesas",
+    "img": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=640&q=80", "emoji": "🍪",
+    "desc": "Galletas gruesas muy friables elaboradas con yemas de huevo, mantequilla con sal y azúcar.",
+    "ingredients": [
+      { "amount": 130, "unit": "g", "orig": "9 tbsp", "name": "mantequilla con sal pomada (o sin sal + 3 g de flor de sal)" },
+      { "amount": 110, "unit": "g", "orig": "½ cup", "name": "azúcar blanco y 3 yemas de huevo L" },
+      { "amount": 190, "unit": "g", "orig": "1 ½ cups", "name": "harina común tamizada con 6 g de levadura química" }
+    ],
+    "steps": [
+      "Bate las 3 yemas con el azúcar durante 3 minutos hasta que blanqueen.",
+      "Incorpora la mantequilla pomada trabajando con espátula hasta lograr una crema lisa.",
+      "Tamiza la harina con la levadura química e intégrala sin amasar en exceso.",
+      "Forma un cilindro de 5 cm de diámetro envuelto en film y refrigera 45 minutos.",
+      "Corta rodajas de 1,2 cm, colócalas dentro de aros de emplatar o cápsulas para que mantengan la forma redonda y hornea a 175 °C durante 15–17 minutos."
+    ],
+    "subs": "Ingredientes básicos en España.",
+    "tip": "Hornearlas dentro de moldes de magdalenas o aros evita que se expandan a lo ancho y mantiene su grosor."
+  },
+  {
+    "id": 88, "title": "Tarta Ópera de Café y Chocolate", "country": "Francia", "type": "Tartas y Pasteles",
+    "activeMin": 60, "totalMin": 180, "timeCat": "long", "diff": "Avanzada", "yield": "12 raciones",
+    "img": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=640&q=80", "emoji": "🎼",
+    "desc": "Pastel francés en capas finas de bizcocho Joconde de almendra calado en café, crema de mantequilla al café y ganache.",
+    "ingredients": [
+      { "amount": 120, "unit": "g", "orig": "1 ¼ cups", "name": "almendra molida mezclada con 120 g de azúcar glas, 3 huevos y 35 g de harina (bizcocho)" },
+      { "amount": 3, "unit": "ud", "orig": "3 grandes", "name": "claras montadas con 25 g de azúcar y 25 g de mantequilla derretida (bizcocho)" },
+      { "amount": 150, "unit": "g", "orig": "5 ¼ oz", "name": "chocolate negro 70% fundido con 150 ml de nata (ganache)" },
+      { "amount": 150, "unit": "g", "orig": "10 tbsp", "name": "mantequilla pomada batida con 100 g de azúcar glas y 40 ml de café expreso concentrado (crema)" },
+      { "amount": 120, "unit": "ml", "orig": "½ cup", "name": "café expreso endulzado con 30 g de azúcar (almíbar) y 100 g de chocolate fundido con 15 ml de aceite (glaseado)" }
+    ],
+    "steps": [
+      "Bate los 3 huevos con la almendra molida y el azúcar glas 4 minutos, añade la harina, la mantequilla derretida e integra las 3 claras montadas.",
+      "Extiende en bandeja grande formando una plancha muy fina y hornea a 200 °C durante 8–9 minutos; corta en 3 rectángulos iguales.",
+      "Coloca el primer rectángulo, cala con almíbar de café y extiende la mitad de la crema de mantequilla al café.",
+      "Pon el segundo rectángulo calado, extiende la ganache de chocolate, coloca el tercer rectángulo calado y cubre con el resto de crema de café; refrigera 1 hora.",
+      "Vierte el glaseado brillante de chocolate por encima, refrigera 30 minutos y recorta los bordes con cuchillo caliente."
+    ],
+    "subs": "Todos los ingredientes son habituales en España.",
+    "tip": "Limpiar y calentar la hoja del cuchillo en agua caliente antes de cada corte garantiza capas geométricas perfectas."
+  },
+  {
+    "id": 89, "title": "Arroz Dulce de Coco Colombiano (Arroz con Coco)", "country": "Colombia", "type": "Postres de Cuchara y Sin Horno",
+    "activeMin": 40, "totalMin": 65, "timeCat": "medium", "diff": "Media", "yield": "6 raciones",
+    "img": "https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?auto=format&fit=crop&w=640&q=80", "emoji": "🥥",
+    "desc": "Postre caribeño cremoso cocido en leche de coco con panela, canela y pasas.",
+    "ingredients": [
+      { "amount": 150, "unit": "g", "orig": "¾ cup", "name": "arroz redondo" },
+      { "amount": 400, "unit": "ml", "orig": "1 lata", "name": "leche de coco de cocina y 400 ml de leche entera" },
+      { "amount": 110, "unit": "g", "orig": "½ cup", "name": "panela rallada o azúcar moreno oscuro" },
+      { "amount": 60, "unit": "g", "orig": "½ cup", "name": "pasas, 1 rama de canela y 2 clavos de olor" }
+    ],
+    "steps": [
+      "Pon en una cazuela la leche de coco, la leche entera, la rama de canela, los clavos y una pizca de sal y lleva a ebullición suave.",
+      "Añade el arroz y cuece a fuego bajo durante 30 minutos removiendo con frecuencia.",
+      "Incorpora la panela rallada y las pasas y cocina 10–12 minutos más hasta que el arroz esté tierno y meloso.",
+      "Retira la canela y los clavos y sirve templado o frío espolvoreado con coco rallado."
+    ],
+    "subs": "La panela rallada y la leche de coco se venden en cualquier supermercado español.",
+    "tip": "Añadir la panela al final evita que el grano de arroz se endurezca durante la cocción."
+  },
+  {
+    "id": 90, "title": "Roscos de Vino Tradicionales", "country": "España", "type": "Galletas y Pequeños Dulces",
+    "activeMin": 30, "totalMin": 60, "timeCat": "medium", "diff": "Fácil", "yield": "18 roscos",
+    "img": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=640&q=80", "emoji": "🍷",
+    "desc": "Galletas tradicionales navideñas de textura arenosa aromatizadas con vino dulce, ajonjolí, canela y limón.",
+    "ingredients": [
+      { "amount": 300, "unit": "g", "orig": "2 ½ cups", "name": "harina común previamente tostada ligeramente en sartén o horno y fría" },
+      { "amount": 110, "unit": "g", "orig": "½ cup", "name": "manteca de cerdo ibérica a temperatura ambiente (o aceite de oliva suave)" },
+      { "amount": 80, "unit": "g", "orig": "⅔ cup", "name": "azúcar glas (más 50 g extra para rebozar) y 80 ml de vino dulce Moscatel" },
+      { "amount": 20, "unit": "g", "orig": "2 tbsp", "name": "ajonjolí tostado, 5 g de canela y ralladura de 1 limón" }
+    ],
+    "steps": [
+      "Tuesta la harina en sartén seca a fuego suave 5 minutos removiendo sin que tome color oscuro; deja enfriar por completo.",
+      "Mezcla la manteca de cerdo pomada con los 80 g de azúcar glas, la canela, el ajonjolí tostado y la ralladura de limón.",
+      "Añade el vino dulce Moscatel y la harina fría tamizada trabajando hasta unir una masa compacta sin amasar en exceso.",
+      "Estira la masa a 1 cm de grosor, corta roscos con cortapastas redondo y un cortador pequeño en el centro.",
+      "Hornea a 180 °C durante 16–18 minutos y reboza en azúcar glas cuando aún estén templados."
+    ],
+    "subs": "Ingredientes tradicionales en toda España.",
+    "tip": "Tostar y enfriar la harina previamente elimina la humedad y da su textura quebradiza característica."
+  }
+]
