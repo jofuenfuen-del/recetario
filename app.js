@@ -21,22 +21,27 @@ async function init() {
       )
     );
     RECIPES = results.flat();
+
     if (RECIPES.length === 0) {
       throw new Error('No se encontraron recetas en data/recetas_1.json ... recetas_4.json');
     }
+
     populateFiltersWithCounts();
     updateFavCount();
     renderRecipes();
+    openRecipeFromHash();
   } catch (err) {
     document.getElementById('resultCounter').textContent = 'Error cargando los archivos JSON.';
-    document.getElementById('recipeGrid').innerHTML = `<div style="grid-column:1/-1;padding:2rem;background:#fff;border-radius:12px;border:1px solid #d9822b;">
-      <strong>Aviso técnico:</strong> ${err.message}. Comprueba que los archivos estén dentro de <code>~/recetario/data/</code>.
-    </div>`;
+    document.getElementById('recipeGrid').innerHTML = `
+      <div class="empty-state">
+        <p><strong>No se pudieron cargar las recetas:</strong> ${err.message}.</p>
+        <p>Comprueba que la carpeta <code>data/</code> esté subida junto a <code>index.html</code> en tu repositorio de GitHub Pages.</p>
+      </div>
+    `;
   }
 }
 
 function populateFiltersWithCounts() {
-  // 1. Países con contador
   const countryCounts = {};
   const typeCounts = {};
   const timeCounts = { fast: 0, medium: 0, long: 0 };
@@ -49,9 +54,10 @@ function populateFiltersWithCounts() {
     diffCounts[r.diff] = (diffCounts[r.diff] || 0) + 1;
   });
 
+  // 1. Países con contador
   const cSelect = document.getElementById('countryFilter');
   cSelect.innerHTML = `<option value="">Todos los países (${RECIPES.length})</option>`;
-  Object.keys(countryCounts).sort().forEach(c => {
+  Object.keys(countryCounts).sort((a, b) => a.localeCompare(b, 'es')).forEach(c => {
     const opt = document.createElement('option');
     opt.value = c;
     opt.textContent = `${c} (${countryCounts[c]})`;
@@ -141,7 +147,13 @@ function renderRecipes() {
     if (timeCat && r.timeCat !== timeCat) return false;
     if (diff && r.diff !== diff) return false;
     if (q) {
-      const hay = (r.title + ' ' + r.country + ' ' + r.type + ' ' + r.desc + ' ' + r.ingredients.map(i => i.name).join(' ')).toLowerCase();
+      const hay = (
+        r.title + ' ' +
+        r.country + ' ' +
+        r.type + ' ' +
+        r.desc + ' ' +
+        r.ingredients.map(i => i.name).join(' ')
+      ).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -151,33 +163,31 @@ function renderRecipes() {
 
   const grid = document.getElementById('recipeGrid');
   if (filtered.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2.5rem;background:#fff;border-radius:12px;border:1px solid var(--border);">
-      <p style="font-size:1.1rem;font-weight:600;">No hay recetas que coincidan con los filtros actuales.</p>
-      <button class="btn btn-primary" style="margin-top:0.8rem;" onclick="resetFilters()">Ver todas las recetas</button>
-    </div>`;
+    grid.innerHTML = `
+      <div class="empty-state">
+        <p><strong>No hay recetas que coincidan con los filtros seleccionados.</strong></p>
+        <button type="button" class="btn btn-primary" onclick="resetFilters()">Ver todas las recetas</button>
+      </div>
+    `;
     return;
   }
 
   grid.innerHTML = filtered.map(r => {
     const isFav = favorites.includes(r.id);
     return `
-      <div class="card" onclick="openRecipe(${r.id})">
+      <article class="card" tabindex="0" role="button" aria-label="Abrir receta ${r.title}" onclick="openRecipe(${r.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRecipe(${r.id});}">
         <div class="card-img-wrap">
           <img src="${r.img}" referrerpolicy="no-referrer" alt="${r.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-          <span class="card-fallback" style="display:none;">${r.emoji}</span>
+          <span class="card-fallback" style="display:none;" aria-hidden="true">${r.emoji}</span>
           <span class="badge-country">${r.country}</span>
-          <button class="fav-btn" title="Guardar favorita" onclick="toggleFav(event, ${r.id})">${isFav ? '❤️' : '🤍'}</button>
+          <button type="button" class="fav-btn ${isFav ? 'is-fav' : ''}" aria-pressed="${isFav}" title="${isFav ? 'Quitar de favoritas' : 'Guardar en favoritas'}" onclick="toggleFav(event, ${r.id})">${isFav ? '♥' : '♡'}</button>
         </div>
         <div class="card-body">
-          <div class="card-title">${r.title}</div>
-          <div class="card-meta">
-            <span class="tag">${r.type}</span>
-            <span class="tag">⏱️ ${r.totalMin} min</span>
-            <span class="tag">📊 ${r.diff}</span>
-          </div>
+          <p class="card-meta-line tabular">${r.type} · ${r.totalMin} min · ${r.diff}</p>
+          <h2 class="card-title">${r.title}</h2>
           <p class="card-desc">${r.desc}</p>
         </div>
-      </div>
+      </article>
     `;
   }).join('');
 }
@@ -189,9 +199,19 @@ function formatAmount(val, scale) {
 
 function openRecipe(id) {
   currentRecipe = RECIPES.find(r => r.id === id);
+  if (!currentRecipe) return;
   currentScale = 1;
+  history.replaceState(null, '', `#receta-${id}`);
   renderRecipeModal();
   document.getElementById('recipeModal').classList.add('open');
+}
+
+function openRecipeFromHash() {
+  const match = window.location.hash.match(/^#receta-(\d+)$/);
+  if (match) {
+    const id = Number(match[1]);
+    if (RECIPES.some(r => r.id === id)) openRecipe(id);
+  }
 }
 
 function setScale(s) {
@@ -206,9 +226,14 @@ function renderRecipeModal() {
   const savedNote = localStorage.getItem('recetario_note_' + r.id) || '';
 
   const ingHtml = r.ingredients.map((ing, idx) => `
-    <li id="ing_${idx}">
-      <input type="checkbox" onchange="document.getElementById('ing_${idx}').classList.toggle('checked', this.checked)">
-      <span><strong>${formatAmount(ing.amount, currentScale)} ${ing.unit}</strong> <small style="color:var(--muted);">(${ing.orig})</small> — ${ing.name}</span>
+    <li>
+      <label class="ing-item" id="ing_${idx}">
+        <input type="checkbox" onchange="document.getElementById('ing_${idx}').classList.toggle('checked', this.checked)">
+        <span class="ing-text">
+          <strong class="tabular">${formatAmount(ing.amount, currentScale)} ${ing.unit}</strong>
+          <span class="ing-orig tabular">(${ing.orig})</span> — ${ing.name}
+        </span>
+      </label>
     </li>
   `).join('');
 
@@ -216,37 +241,41 @@ function renderRecipeModal() {
 
   document.getElementById('mBody').innerHTML = `
     <img class="modal-hero" src="${r.img}" referrerpolicy="no-referrer" alt="${r.title}" onerror="this.style.display='none'">
-    <div class="info-strip">
+
+    <div class="info-strip tabular">
       <div class="info-item"><strong>País</strong>${r.country}</div>
       <div class="info-item"><strong>Categoría</strong>${r.type}</div>
-      <div class="info-item"><strong>Tiempo Activo</strong>${r.activeMin} min</div>
-      <div class="info-item"><strong>Tiempo Total</strong>${r.totalMin} min</div>
+      <div class="info-item"><strong>Tiempo activo</strong>${r.activeMin} min</div>
+      <div class="info-item"><strong>Tiempo total</strong>${r.totalMin} min</div>
       <div class="info-item"><strong>Dificultad</strong>${r.diff}</div>
       <div class="info-item"><strong>Raciones</strong>${r.yield}</div>
     </div>
 
     <div class="scaler-bar no-print">
-      <span style="font-weight:700;font-size:0.85rem;">Ajustar cantidades:</span>
-      ${[0.5, 1, 1.5, 2].map(s => `<button class="scale-btn ${currentScale === s ? 'active' : ''}" onclick="setScale(${s})">${s}x</button>`).join('')}
-      <button class="btn btn-outline" style="margin-left:auto;padding:0.28rem 0.65rem;font-size:0.8rem;" onclick="openEquivModal()">⚖️ Equivalencias</button>
+      <span class="scaler-label">Escalar raciones:</span>
+      ${[0.5, 1, 1.5, 2].map(s => `<button type="button" class="scale-btn tabular ${currentScale === s ? 'active' : ''}" onclick="setScale(${s})">${s}x</button>`).join('')}
+      <button type="button" class="btn btn-outline btn-sm scaler-equiv" onclick="openEquivModal()">Equivalencias</button>
     </div>
 
-    <h3 class="section-title">Ingredientes</h3>
+    <h3 class="section-title first">Ingredientes</h3>
     <ul class="ing-list">${ingHtml}</ul>
 
     <h3 class="section-title">Elaboración paso a paso (${r.steps.length} pasos)</h3>
     <ol class="steps-list">${stepsHtml}</ol>
 
-    <div class="box-alert">
-      <strong>🇪🇸 Disponibilidad y sustituciones en España:</strong> ${r.subs}
-    </div>
-    <div class="box-tip">
-      <strong>💡 Consejo del pastelero:</strong> ${r.tip}
+    <div class="note-box">
+      <strong>Disponibilidad y sustituciones en España</strong>
+      ${r.subs}
     </div>
 
-    <div class="no-print">
-      <h3 class="section-title">📝 Mis notas personales</h3>
-      <textarea rows="2" placeholder="Anota tus ajustes de horno, molde o sabor..." oninput="localStorage.setItem('recetario_note_${r.id}', this.value)">${savedNote}</textarea>
+    <div class="note-box">
+      <strong>Consejo del pastelero</strong>
+      ${r.tip}
+    </div>
+
+    <div class="personal-note-block no-print">
+      <label for="personalNote">Mis notas personales</label>
+      <textarea id="personalNote" rows="3" placeholder="Anota tus ajustes de horno, molde o punto de azúcar..." oninput="localStorage.setItem('recetario_note_${r.id}', this.value)">${savedNote}</textarea>
     </div>
   `;
 }
@@ -264,19 +293,21 @@ function openIndexModal() {
   });
 
   document.getElementById('indexBody').innerHTML = `
-    <h3 class="section-title">Por País / Región</h3>
-    <div class="index-chips">
-      ${Object.keys(byCountry).sort().map(c => `<span class="chip" onclick="filterFromIndex('countryFilter','${c}')">${c} (${byCountry[c]})</span>`).join('')}
+    <h3 class="section-title first">Por país o región</h3>
+    <div class="index-chips tabular">
+      ${Object.keys(byCountry).sort((a, b) => a.localeCompare(b, 'es')).map(c => `<button type="button" class="chip" onclick="filterFromIndex('countryFilter','${c}')">${c} (${byCountry[c]})</button>`).join('')}
     </div>
-    <h3 class="section-title">Por Tipo de Repostería</h3>
-    <div class="index-chips">
-      ${Object.keys(byType).sort().map(t => `<span class="chip" onclick="filterFromIndex('typeFilter','${t}')">${t} (${byType[t]})</span>`).join('')}
+
+    <h3 class="section-title">Por categoría</h3>
+    <div class="index-chips tabular">
+      ${Object.keys(byType).sort((a, b) => a.localeCompare(b, 'es')).map(t => `<button type="button" class="chip" onclick="filterFromIndex('typeFilter','${t}')">${t} (${byType[t]})</button>`).join('')}
     </div>
-    <h3 class="section-title">Por Tiempo Estimado</h3>
+
+    <h3 class="section-title">Por tiempo total</h3>
     <div class="index-chips">
-      <span class="chip" onclick="filterFromIndex('timeFilter','fast')">⚡ Rápidas (menos de 45 min)</span>
-      <span class="chip" onclick="filterFromIndex('timeFilter','medium')">⏱️ Medias (45 a 90 min)</span>
-      <span class="chip" onclick="filterFromIndex('timeFilter','long')">🕰️ Elaboradas / Con reposo (+90 min)</span>
+      <button type="button" class="chip" onclick="filterFromIndex('timeFilter','fast')">Rápidas (menos de 45 min)</button>
+      <button type="button" class="chip" onclick="filterFromIndex('timeFilter','medium')">Medias (45 a 90 min)</button>
+      <button type="button" class="chip" onclick="filterFromIndex('timeFilter','long')">Con reposo (más de 90 min)</button>
     </div>
   `;
   document.getElementById('indexModal').classList.add('open');
@@ -291,10 +322,23 @@ function filterFromIndex(selectId, val) {
 
 function closeModal(id) {
   document.getElementById(id).classList.remove('open');
+  if (id === 'recipeModal' && window.location.hash.startsWith('#receta-')) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
 }
 
 function closeOnBackdrop(e, id) {
   if (e.target.id === id) closeModal(id);
 }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    ['equivModal', 'indexModal', 'recipeModal'].forEach(id => {
+      if (document.getElementById(id).classList.contains('open')) {
+        closeModal(id);
+      }
+    });
+  }
+});
 
 init();
