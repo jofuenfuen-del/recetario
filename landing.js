@@ -6,6 +6,7 @@
   const DATA_BY_COL = {};
   let ALL_INDEX = [];
   let favFilter = 'all';
+  let lastFavsTriggerEl = null;
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -54,7 +55,6 @@
 
   function pickDeckItems(recipes, fallbackLabels) {
     if (recipes.length >= 3) {
-      // Elegir 3 recetas variadas de distintos tipos
       const seen = new Set();
       const picks = [];
       for (const r of recipes) {
@@ -159,13 +159,13 @@
 
     const list = [...terms].slice(0, 22);
     const chunk = list.map(t => `<span class="marquee-item">${escapeHtml(t)}</span>`).join('');
-    // Duplicar pista para desplazamiento infinito sin salto
     track.innerHTML = chunk + chunk;
   }
 
   function bindPortalInteractions() {
     const body = document.body;
     const halo = document.getElementById('cursorHalo');
+    const cursorLabel = halo ? halo.querySelector('.cursor-label') : null;
 
     document.querySelectorAll('.portal-card').forEach(card => {
       const mood = card.dataset.moodTrigger;
@@ -175,7 +175,12 @@
 
       card.addEventListener('mouseenter', () => {
         enterMood();
-        if (halo) halo.classList.add('is-active');
+        if (halo) {
+          if (cursorLabel && card.dataset.cursor) {
+            cursorLabel.textContent = card.dataset.cursor;
+          }
+          halo.classList.add('is-active');
+        }
       });
       card.addEventListener('focusin', enterMood);
       card.addEventListener('mouseleave', () => {
@@ -232,7 +237,6 @@
     requestAnimationFrame(loop);
   }
 
-  /* ── Buscador global instantáneo ── */
   function bindGlobalSearch() {
     const input = document.getElementById('globalSearchInput');
     const resultsBox = document.getElementById('globalSearchResults');
@@ -251,7 +255,7 @@
         resultsBox.innerHTML = `<div class="gsearch-empty">Sin coincidencias para «${escapeHtml(input.value)}».</div>`;
       } else {
         resultsBox.innerHTML = matches.map(r => `
-          <a class="gsearch-item" href="${escapeHtml(r._href)}#receta=${r.id}">
+          <a class="gsearch-item" role="option" href="${escapeHtml(r._href)}#receta=${r.id}">
             <span>
               <span class="gsearch-item-title">${escapeHtml(r.title)}</span>
               <span class="gsearch-item-meta tabular">${escapeHtml(r.country)} · ${escapeHtml(r.type)} · ${r.totalMin} min</span>
@@ -283,8 +287,8 @@
     });
   }
 
-  /* ── Cajón unificado de favoritas ── */
-  function openFavsDrawer() {
+  function openFavsDrawer(triggerEl = null) {
+    lastFavsTriggerEl = triggerEl || document.activeElement;
     renderFavsDrawer();
     const drawer = document.getElementById('favsDrawerBackdrop');
     if (drawer) {
@@ -295,9 +299,12 @@
 
   function closeFavsDrawer() {
     const drawer = document.getElementById('favsDrawerBackdrop');
-    if (drawer) {
-      drawer.classList.remove('open');
-      document.body.style.overflow = '';
+    if (!drawer || !drawer.classList.contains('open')) return;
+    drawer.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFavsTriggerEl && typeof lastFavsTriggerEl.focus === 'function') {
+      lastFavsTriggerEl.focus();
+      lastFavsTriggerEl = null;
     }
   }
 
@@ -364,11 +371,16 @@
     renderFavsDrawer();
   }
 
+  window.addEventListener('pageshow', () => {
+    updateGlobalFavBadge();
+    renderPortals();
+  });
+
   async function init() {
     updateGlobalFavBadge();
     bindGlobalSearch();
     bindAmbientCursorAndParallax();
-    renderPortals(); // Pintar de inmediato antes de esperar red
+    renderPortals();
 
     await Promise.all(
       COLLECTIONS.map(async col => {
