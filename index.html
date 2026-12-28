@@ -3,127 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gran Recetario de Casa · Postres, Aperitivos y Más</title>
-  <meta name="description" content="Cuaderno digital de cocina en casa: postres internacionales y aperitivos y canapés con medidas métricas, escalador dinámico y planificador de picoteo.">
+  <title>Gran Recetario · Postres, Aperitivos y Más</title>
+  <meta name="description" content="Colección editorial de recetarios caseros con medidas métricas, escalador interactivo y sustituciones reales en España.">
+  <meta name="theme-color" content="#F6F1E8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Gran Recetario">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="landing.css">
-  <meta name="theme-color" content="#F6F1E8">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Recetario">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body class="landing-body">
-
-  <!-- Capas atmosféricas WOW -->
+  <!-- Capas atmosféricas y cursor editorial -->
   <div class="ambient-canvas" aria-hidden="true">
     <div class="ambient-orb ambient-orb-1"></div>
     <div class="ambient-orb ambient-orb-2"></div>
   </div>
   <div class="grain-overlay" aria-hidden="true"></div>
-  <div class="parallax-watermark" id="parallaxWatermark" aria-hidden="true">R&amp;C</div>
-  <div class="cursor-halo" id="cursorHalo" aria-hidden="true">
+  <div id="parallaxWatermark" class="parallax-watermark" aria-hidden="true">✦</div>
+  <div id="cursorHalo" class="cursor-halo" aria-hidden="true">
     <span class="cursor-label">ABRIR</span>
   </div>
 
-  <!-- Navegación superior -->
-  <header class="landing-nav landing-layer">
-    <div class="container landing-nav-inner">
-      <a class="brand-mark" href="index.html">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Gran Recetario</span>
-      </a>
-      <div class="landing-nav-actions">
-        <button type="button" class="btn btn-outline btn-sm" onclick="window._landing.openFavsDrawer()">
-          ♥ Mis favoritas (<span id="globalFavCount" class="tabular">0</span>)
-        </button>
+  <div class="landing-layer">
+    <!-- Barra superior -->
+    <nav class="landing-nav" aria-label="Navegación principal">
+      <div class="container landing-nav-inner">
+        <a class="brand-mark" href="index.html">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Gran Recetario</span>
+        </a>
+        <div class="landing-nav-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="window._landing.openFavsDrawer(this)">
+            Favoritas (<span id="globalFavCount" class="tabular">0</span>)
+          </button>
+        </div>
       </div>
-    </div>
-  </header>
+    </nav>
 
-  <main class="landing-layer">
-    <!-- Hero editorial -->
-    <section class="hero-section">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <p class="hero-eyebrow reveal-clip"><span class="reveal-item" style="--delay:40ms">Colección doméstica · Medidas métricas</span></p>
-            <h1 class="hero-title">
-              <span class="reveal-clip"><span class="reveal-item" style="--delay:100ms">El cuaderno</span></span>
-              <span class="reveal-clip"><span class="reveal-item" style="--delay:180ms">de <em>mesa y horno</em></span></span>
-            </h1>
-            <p class="hero-lead reveal-clip">
-              <span class="reveal-item" style="--delay:260ms">Elige un recetario para empezar a cocinar o busca cualquier ingrediente entre toda la colección al instante.</span>
-            </p>
+    <main>
+      <!-- Hero editorial -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <p class="hero-eyebrow">Cuadernos de cocina casera</p>
+              <h1 class="hero-title">
+                <span class="reveal-clip"><span class="reveal-item" style="--delay:60ms;">Recetas que sí</span></span>
+                <span class="reveal-clip"><span class="reveal-item" style="--delay:160ms;"><em>salen en casa</em></span></span>
+              </h1>
+              <p class="hero-lead">Medidas en gramos y mililitros, escalador interactivo y sustituciones reales en supermercados de España.</p>
+            </div>
+
+            <div class="hero-aside">
+              <div class="hero-stamp" aria-hidden="true">
+                <svg class="stamp-ring" viewBox="0 0 120 120">
+                  <defs>
+                    <path id="stampCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
+                  </defs>
+                  <text font-family="Plus Jakarta Sans, sans-serif" font-size="9.2" font-weight="700" letter-spacing="2.3" fill="#221B17">
+                    <textPath href="#stampCircle">HECHO EN CASA · SIN ALTA COCINA · </textPath>
+                  </text>
+                </svg>
+                <span class="stamp-core">✦</span>
+              </div>
+            </div>
           </div>
 
-          <div class="hero-aside">
-            <div class="hero-stamp" aria-hidden="true">
-              <svg class="stamp-ring" viewBox="0 0 120 120">
-                <defs>
-                  <path id="stampCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
-                </defs>
-                <text font-family="Plus Jakarta Sans, sans-serif" font-size="9.2" font-weight="700" letter-spacing="2.3" fill="#221B17">
-                  <textPath href="#stampCircle">HECHO EN CASA · SIN ALTA COCINA · </textPath>
-                </text>
-              </svg>
-              <span class="stamp-core">✦</span>
+          <!-- Buscador global -->
+          <div class="gsearch-wrap" role="search">
+            <div class="gsearch-box">
+              <span aria-hidden="true">⌕</span>
+              <input type="search" id="globalSearchInput" aria-label="Buscar en todos los recetarios" placeholder="Buscar en todos los recetarios (ej. cardamomo, anchoa, hojaldre)...">
+              <kbd class="kbd-hint">Ctrl K</kbd>
+            </div>
+            <div id="globalSearchResults" class="gsearch-results" role="listbox" aria-label="Resultados de búsqueda global"></div>
+          </div>
+
+          <!-- Métricas animadas -->
+          <div class="hero-metrics tabular">
+            <div class="metric-item">
+              <strong id="metricRecipes">0</strong>
+              <span>Recetas listas</span>
+            </div>
+            <div class="metric-item">
+              <strong id="metricCountries">0</strong>
+              <span>Países y regiones</span>
+            </div>
+            <div class="metric-item">
+              <strong id="metricCollections">0</strong>
+              <span>Cuadernos</span>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Buscador global -->
-        <div class="gsearch-wrap" role="search">
-          <div class="gsearch-box">
-            <span aria-hidden="true">⌕</span>
-            <input type="search" id="globalSearchInput" aria-label="Buscar en todos los recetarios" placeholder="Buscar en todos los recetarios (ej. cardamomo, anchoa, hojaldre)...">
-            <kbd class="kbd-hint">Ctrl K</kbd>
-          </div>
-          <div id="globalSearchResults" class="gsearch-results" role="listbox" aria-label="Resultados de búsqueda global"></div>
+      <!-- Selector 3D de recetarios -->
+      <section class="portal-section" aria-label="Recetarios disponibles">
+        <div class="container">
+          <div id="portalGrid" class="portal-grid"></div>
         </div>
+      </section>
+    </main>
 
-        <!-- Métricas animadas -->
-        <div class="hero-metrics tabular">
-          <div class="metric-item">
-            <strong id="metricRecipes">0</strong>
-            <span>Recetas listas</span>
-          </div>
-          <div class="metric-item">
-            <strong id="metricCountries">0</strong>
-            <span>Países y regiones</span>
-          </div>
-          <div class="metric-item">
-            <strong id="metricCollections">0</strong>
-            <span>Cuadernos</span>
-          </div>
-        </div>
+    <!-- Cinta horizontal infinita -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div id="marqueeTrack" class="marquee-track"></div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Gran Recetario · Cuaderno doméstico de postres, aperitivos y futuras colecciones.</p>
+        <p>Tus favoritas y notas se guardan localmente en este navegador.</p>
       </div>
-    </section>
-
-    <!-- Selector 3D de recetarios -->
-    <section class="portal-section" aria-label="Recetarios disponibles">
-      <div class="container">
-        <div id="portalGrid" class="portal-grid"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Cinta infinita -->
-  <div class="marquee-wrap landing-layer" aria-hidden="true">
-    <div id="marqueeTrack" class="marquee-track"></div>
+    </footer>
   </div>
 
-  <!-- Cajón lateral unificado de favoritas -->
-  <div id="favsDrawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="favsDrawerTitle" onclick="if (event.target === this) window._landing.closeFavsDrawer()">
+  <!-- Cajón lateral de favoritas unificadas -->
+  <div id="favsDrawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="favsDrawerTitle" onclick="if (event.target.id === 'favsDrawerBackdrop') window._landing.closeFavsDrawer();">
     <aside class="favs-drawer">
       <div class="drawer-header">
-        <h2 id="favsDrawerTitle">Todas mis favoritas</h2>
+        <h2 id="favsDrawerTitle">Mis favoritas</h2>
         <button type="button" class="btn btn-primary btn-sm" onclick="window._landing.closeFavsDrawer()">Cerrar</button>
       </div>
       <div id="favsDrawerTabs" class="drawer-tabs"></div>
