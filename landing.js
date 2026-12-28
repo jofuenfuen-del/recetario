@@ -166,6 +166,11 @@
     const body = document.body;
     const halo = document.getElementById('cursorHalo');
     const cursorLabel = halo ? halo.querySelector('.cursor-label') : null;
+card.addEventListener('mouseenter', () => {
+  enterMood();
+  if (cursorLabel) cursorLabel.textContent = card.dataset.cursor || 'ABRIR';
+  if (halo) halo.classList.add('is-active');
+});
 
     document.querySelectorAll('.portal-card').forEach(card => {
       const mood = card.dataset.moodTrigger;
@@ -254,14 +259,14 @@
       if (matches.length === 0) {
         resultsBox.innerHTML = `<div class="gsearch-empty">Sin coincidencias para «${escapeHtml(input.value)}».</div>`;
       } else {
-        resultsBox.innerHTML = matches.map(r => `
-          <a class="gsearch-item" role="option" href="${escapeHtml(r._href)}#receta=${r.id}">
-            <span>
-              <span class="gsearch-item-title">${escapeHtml(r.title)}</span>
-              <span class="gsearch-item-meta tabular">${escapeHtml(r.country)} · ${escapeHtml(r.type)} · ${r.totalMin} min</span>
-            </span>
-            <span class="col-pill" style="color:${escapeHtml(r._accent)};background-color:${escapeHtml(r._soft)};">${escapeHtml(r._colShort)}</span>
-          </a>`).join('');
+resultsBox.innerHTML = matches.map(r => `
+  <a class="gsearch-item" role="option" href="${escapeHtml(r._href)}#receta=${r.id}">
+    <span>
+      <span class="gsearch-item-title">${escapeHtml(r.title)}</span>
+      <span class="gsearch-item-meta tabular">${escapeHtml(r.country)} · ${escapeHtml(r.type)} · ${r.totalMin} min</span>
+    </span>
+    <span class="col-pill" style="color:${escapeHtml(r._accent)};background-color:${escapeHtml(r._soft)};">${escapeHtml(r._colShort)}</span>
+  </a>`).join('');
       }
       resultsBox.classList.add('open');
     };
@@ -286,27 +291,29 @@
       }
     });
   }
+  
+let lastFavsTriggerEl = null;
 
-  function openFavsDrawer(triggerEl = null) {
-    lastFavsTriggerEl = triggerEl || document.activeElement;
-    renderFavsDrawer();
-    const drawer = document.getElementById('favsDrawerBackdrop');
-    if (drawer) {
-      drawer.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
+function openFavsDrawer(triggerEl) {
+  lastFavsTriggerEl = triggerEl || document.activeElement;
+  renderFavsDrawer();
+  const drawer = document.getElementById('favsDrawerBackdrop');
+  if (drawer) {
+    drawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
   }
+}
 
-  function closeFavsDrawer() {
-    const drawer = document.getElementById('favsDrawerBackdrop');
-    if (!drawer || !drawer.classList.contains('open')) return;
-    drawer.classList.remove('open');
-    document.body.style.overflow = '';
-    if (lastFavsTriggerEl && typeof lastFavsTriggerEl.focus === 'function') {
-      lastFavsTriggerEl.focus();
-      lastFavsTriggerEl = null;
-    }
+function closeFavsDrawer() {
+  const drawer = document.getElementById('favsDrawerBackdrop');
+  if (!drawer || !drawer.classList.contains('open')) return;
+  drawer.classList.remove('open');
+  document.body.style.overflow = '';
+  if (lastFavsTriggerEl && typeof lastFavsTriggerEl.focus === 'function') {
+    lastFavsTriggerEl.focus();
+    lastFavsTriggerEl = null;
   }
+}
 
   function renderFavsDrawer() {
     const tabsEl = document.getElementById('favsDrawerTabs');
@@ -420,5 +427,15 @@
   }
 
   window._landing = { openFavsDrawer, closeFavsDrawer, removeFav, setFavFilter };
+  window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    updateGlobalFavBadge();
+    renderPortals();
+    const drawer = document.getElementById('favsDrawerBackdrop');
+    if (drawer && drawer.classList.contains('open')) {
+      renderFavsDrawer();
+    }
+  }
+});
   init();
 })();
