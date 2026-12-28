@@ -10,6 +10,7 @@
   let currentUnits = 12;
   let lastTriggerEl = null;
 
+  // Estado del planificador de picoteo
   let plannerGuests = 6;
   let plannerOccasion = 'coctel';
   let plannerMode = 'all';
@@ -60,6 +61,7 @@
     const searchInput = document.getElementById('searchInput');
     if (searchInput) searchInput.placeholder = CONFIG.searchPlaceholder;
 
+    // Selector rápido superior entre todos los recetarios
     const switcher = document.getElementById('collectionSwitcher');
     if (switcher && Array.isArray(window.RECETARIOS)) {
       switcher.innerHTML = window.RECETARIOS.map(col => {
@@ -102,22 +104,17 @@
   }
 
   function handleInitialHash() {
-  const hash = window.location.hash || '';
-  const matchRecipe = hash.match(/receta[=-](\d+)/);
-  if (matchRecipe) {
-    const id = Number(matchRecipe[1]);
-    if (RECIPES.some(r => r.id === id)) {
-      openRecipe(id);
+    const hash = window.location.hash || '';
+    const matchRecipe = hash.match(/receta[=-](\d+)/);
+    if (matchRecipe) {
+      const id = Number(matchRecipe[1]);
+      if (RECIPES.some(r => r.id === id)) {
+        openRecipe(id);
+      }
+    } else if (hash.includes('favs=1')) {
+      toggleFavView(true);
     }
-  } else if (hash.includes('favs=1')) {
-    toggleFavView(true);
   }
-}
-
-// Dentro de closeModal(id):
-if (id === 'recipeModal' && history.replaceState && /receta[=-]\d+/.test(window.location.hash)) {
-  history.replaceState(null, '', window.location.pathname + window.location.search);
-}
 
   function populateFiltersWithCounts() {
     const countryCounts = {};
@@ -330,6 +327,7 @@ if (id === 'recipeModal' && history.replaceState && /receta[=-]\d+/.test(window.
     }).join('');
   }
 
+  // Delegación de eventos en la rejilla (evita problemas con comillas en títulos)
   document.addEventListener('click', e => {
     const favBtn = e.target.closest('[data-fav-id]');
     if (favBtn) {
@@ -580,6 +578,7 @@ if (id === 'recipeModal' && history.replaceState && /receta[=-]\d+/.test(window.
     openModal('equivModal');
   }
 
+  /* ── Planificador inteligente de picoteo ── */
   function pickRandom(pool, excludeIds) {
     const clean = pool.filter(r => !excludeIds.has(r.id));
     const list = clean.length ? clean : pool;
@@ -618,7 +617,7 @@ if (id === 'recipeModal' && history.replaceState && /receta[=-]\d+/.test(window.
     if (!slot) return;
     const pool = getPlannerPool();
     const usedIds = new Set(plannerSlots.map(s => s.recipe?.id).filter(Boolean));
-    let catPool = pool.filter(r => r.type === slot.category);
+    const catPool = pool.filter(r => r.type === slot.category);
     let chosen = pickRandom(catPool, usedIds);
     let note = '';
     if (!chosen) {
@@ -743,7 +742,7 @@ if (id === 'recipeModal' && history.replaceState && /receta[=-]\d+/.test(window.
     el.classList.remove('open');
     const anyOpen = document.querySelector('.modal-backdrop.open');
     if (!anyOpen) document.body.style.overflow = '';
-    if (id === 'recipeModal' && history.replaceState && /receta[=-]/.test(window.location.hash)) {
+    if (id === 'recipeModal' && history.replaceState && /receta[=-]\d+/.test(window.location.hash)) {
       history.replaceState(null, '', window.location.pathname + window.location.search);
     }
     if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
@@ -767,6 +766,7 @@ if (id === 'recipeModal' && history.replaceState && /receta[=-]\d+/.test(window.
     });
   }
 
+  // Exponer funciones públicas para controles HTML
   window.toggleFavView = toggleFavView;
   window.resetFilters = resetFilters;
   window.renderRecipes = renderRecipes;
@@ -775,7 +775,14 @@ if (id === 'recipeModal' && history.replaceState && /receta[=-]\d+/.test(window.
   window.openPlannerModal = openPlannerModal;
   window.closeModal = closeModal;
   window.closeOnBackdrop = closeOnBackdrop;
-  window._app = { setScale, setUnits, openEquivModal, rerollPlannerSlot, generatePlannerMenu, openRecipeFromPlanner };
+  window._app = {
+    setScale,
+    setUnits,
+    openEquivModal,
+    rerollPlannerSlot,
+    generatePlannerMenu,
+    openRecipeFromPlanner
+  };
 
   init();
 })();
