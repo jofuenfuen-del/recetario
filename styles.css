@@ -45,14 +45,7 @@
   --accent-rgb: 63, 94, 54;
 }
 
-/* Futuro ejemplo:
-[data-theme="principales"] {
-  --accent: #2C506E;
-  --accent-hover: #1E3A52;
-  --accent-soft: #E0E9F1;
-  --accent-rgb: 44, 80, 110;
-}
-*/
+/* Futuro ejemplo: [data-theme="principales"] { --accent: #2C506E; --accent-hover: #1E3A52; --accent-soft: #E0E9F1; --accent-rgb: 44, 80, 110; } */
 
 *,
 *::before,
@@ -649,8 +642,14 @@ textarea:hover {
 }
 
 @keyframes modalRise {
-  from { opacity: 0; transform: translateY(10px) scale(0.99); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .modal-recipe {
