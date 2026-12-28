@@ -37,7 +37,7 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Matiz para Aperitivos y Canapés: Verde oliva mediterráneo */
+/* Matiz para Aperitivos y Canapés: Verde oliva mediterráneo (contraste ~6,5:1 sobre #F6F1E8) */
 [data-theme="aperitivos"] {
   --accent: #3F5E36;
   --accent-hover: #2E4728;
