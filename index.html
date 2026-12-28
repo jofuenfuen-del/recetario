@@ -1,412 +1,144 @@
-(function () {
-  const COLLECTIONS = window.RECETARIOS || [];
-  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FINE_POINTER = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gran Recetario de Casa · Postres, Aperitivos y Más</title>
+  <meta name="description" content="Cuaderno digital de cocina en casa: postres internacionales y aperitivos y canapés con medidas métricas, escalador dinámico y planificador de picoteo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="landing.css">
+  <meta name="theme-color" content="#F6F1E8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Recetario">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body class="landing-body">
 
-  const DATA_BY_COL = {};
-  let ALL_INDEX = [];
-  let favFilter = 'all';
+  <!-- Capas atmosféricas WOW -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+  </div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="parallax-watermark" id="parallaxWatermark" aria-hidden="true">R&amp;C</div>
+  <div class="cursor-halo" id="cursorHalo" aria-hidden="true">
+    <span class="cursor-label">ABRIR</span>
+  </div>
 
-  function escapeHtml(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
+  <!-- Navegación superior -->
+  <header class="landing-nav landing-layer">
+    <div class="container landing-nav-inner">
+      <a class="brand-mark" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Gran Recetario</span>
+      </a>
+      <div class="landing-nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="window._landing.openFavsDrawer()">
+          ♥ Mis favoritas (<span id="globalFavCount" class="tabular">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
 
-  function loadFavs(key) {
-    try {
-      const arr = JSON.parse(localStorage.getItem(key) || '[]');
-      return Array.isArray(arr) ? arr : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function getTotalFavCount() {
-    return COLLECTIONS.reduce((sum, col) => sum + loadFavs(col.storage.favsKey).length, 0);
-  }
-
-  function updateGlobalFavBadge() {
-    const count = getTotalFavCount();
-    const el = document.getElementById('globalFavCount');
-    if (el) el.textContent = count;
-  }
-
-  function animateCounter(el, target) {
-    if (!el) return;
-    if (REDUCED_MOTION || target === 0) {
-      el.textContent = String(target);
-      return;
-    }
-    const duration = 900;
-    const start = performance.now();
-    function tick(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = String(Math.round(target * eased));
-      if (t < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  function pickDeckItems(recipes, fallbackLabels) {
-    if (recipes.length >= 3) {
-      // Elegir 3 recetas variadas de distintos tipos
-      const seen = new Set();
-      const picks = [];
-      for (const r of recipes) {
-        if (!seen.has(r.type)) {
-          seen.add(r.type);
-          picks.push(r);
-        }
-        if (picks.length === 3) break;
-      }
-      while (picks.length < 3) picks.push(recipes[picks.length]);
-      return picks;
-    }
-    return fallbackLabels.slice(0, 3).map(lbl => ({ title: lbl, img: '' }));
-  }
-
-  function renderPortals() {
-    const grid = document.getElementById('portalGrid');
-    if (!grid) return;
-
-    const cardsHtml = COLLECTIONS.map((col, idx) => {
-      const recipes = DATA_BY_COL[col.id] || [];
-      const countries = new Set(recipes.map(r => r.country).filter(Boolean)).size;
-      const favCount = loadFavs(col.storage.favsKey).length;
-      const deck = pickDeckItems(recipes, col.categories.slice(0, 3));
-
-      const statusText = recipes.length > 0
-        ? `${recipes.length} recetas · ${countries} ${countries === 1 ? 'país' : 'países'}${favCount > 0 ? ` · ${favCount} ♥` : ''}`
-        : `Pendiente de subir datos JSON`;
-
-      const sheetsHtml = deck.map((item, sIdx) => {
-        if (item.img) {
-          return `
-            <div class="mini-sheet mini-sheet-${sIdx + 1}">
-              <img src="${escapeHtml(item.img)}" referrerpolicy="no-referrer" alt="" loading="lazy" onerror="this.remove();this.parentElement.classList.add('mini-sheet-fallback');">
-              <span>${escapeHtml(item.title)}</span>
-            </div>`;
-        }
-        return `
-          <div class="mini-sheet mini-sheet-${sIdx + 1} mini-sheet-fallback">
-            <span>${escapeHtml(item.title)}</span>
-          </div>`;
-      }).join('');
-
-      return `
-        <a
-          class="portal-card"
-          href="${escapeHtml(col.href)}"
-          data-mood-trigger="${escapeHtml(col.theme)}"
-          data-cursor="ABRIR"
-          style="--card-accent:${escapeHtml(col.accent)};--card-soft:${escapeHtml(col.accentSoft)};--delay:${260 + idx * 140}ms;"
-        >
-          <div class="portal-sheen" aria-hidden="true"></div>
-
-          <div class="portal-top">
-            <span class="portal-index tabular">${escapeHtml(col.orderNumber)} / ${String(COLLECTIONS.length).padStart(2, '0')}</span>
-            <span class="portal-badge">${escapeHtml(col.badge)}</span>
+  <main class="landing-layer">
+    <!-- Hero editorial -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-eyebrow reveal-clip"><span class="reveal-item" style="--delay:40ms">Colección doméstica · Medidas métricas</span></p>
+            <h1 class="hero-title">
+              <span class="reveal-clip"><span class="reveal-item" style="--delay:100ms">El cuaderno</span></span>
+              <span class="reveal-clip"><span class="reveal-item" style="--delay:180ms">de <em>mesa y horno</em></span></span>
+            </h1>
+            <p class="hero-lead reveal-clip">
+              <span class="reveal-item" style="--delay:260ms">Elige un recetario para empezar a cocinar o busca cualquier ingrediente entre toda la colección al instante.</span>
+            </p>
           </div>
 
-          <div class="portal-visual" aria-hidden="true">
-            <div class="mini-deck">${sheetsHtml}</div>
-          </div>
-
-          <div class="portal-bottom">
-            <h2 class="portal-title">${escapeHtml(col.title)}</h2>
-            <p class="portal-desc">${escapeHtml(col.description)}</p>
-            <div class="portal-meta tabular">
-              <span>${escapeHtml(statusText)}</span>
-              <span class="portal-arrow" aria-hidden="true">→</span>
+          <div class="hero-aside">
+            <div class="hero-stamp" aria-hidden="true">
+              <svg class="stamp-ring" viewBox="0 0 120 120">
+                <defs>
+                  <path id="stampCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
+                </defs>
+                <text font-family="Plus Jakarta Sans, sans-serif" font-size="9.2" font-weight="700" letter-spacing="2.3" fill="#221B17">
+                  <textPath href="#stampCircle">HECHO EN CASA · SIN ALTA COCINA · </textPath>
+                </text>
+              </svg>
+              <span class="stamp-core">✦</span>
             </div>
           </div>
-        </a>`;
-    }).join('');
-
-    const nextNum = String(COLLECTIONS.length + 1).padStart(2, '0');
-    const ghostHtml = `
-      <div class="portal-ghost">
-        <div>
-          <strong class="tabular">${nextNum} · Espacio reservado para nuevos recetarios</strong>
-          <p>Estructura preparada para añadir ensaladas, platos de cuchara, salsas o bebidas editando únicamente <code>collections.js</code>.</p>
         </div>
-        <span class="col-pill" style="color:var(--text-muted);">${COLLECTIONS.length} activos</span>
-      </div>`;
 
-    grid.innerHTML = cardsHtml + ghostHtml;
-    bindPortalInteractions();
-  }
+        <!-- Buscador global -->
+        <div class="gsearch-wrap" role="search">
+          <div class="gsearch-box">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="globalSearchInput" aria-label="Buscar en todos los recetarios" placeholder="Buscar en todos los recetarios (ej. cardamomo, anchoa, hojaldre)...">
+            <kbd class="kbd-hint">Ctrl K</kbd>
+          </div>
+          <div id="globalSearchResults" class="gsearch-results" role="listbox" aria-label="Resultados de búsqueda global"></div>
+        </div>
 
-  function renderMarquee() {
-    const track = document.getElementById('marqueeTrack');
-    if (!track) return;
+        <!-- Métricas animadas -->
+        <div class="hero-metrics tabular">
+          <div class="metric-item">
+            <strong id="metricRecipes">0</strong>
+            <span>Recetas listas</span>
+          </div>
+          <div class="metric-item">
+            <strong id="metricCountries">0</strong>
+            <span>Países y regiones</span>
+          </div>
+          <div class="metric-item">
+            <strong id="metricCollections">2</strong>
+            <span>Cuadernos</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    const terms = new Set();
-    ALL_INDEX.forEach(r => {
-      if (r.country) terms.add(r.country);
-      if (r.type) terms.add(r.type);
-    });
+    <!-- Selector 3D de recetarios -->
+    <section class="portal-section" aria-label="Recetarios disponibles">
+      <div class="container">
+        <div id="portalGrid" class="portal-grid"></div>
+      </div>
+    </section>
+  </main>
 
-    if (terms.size === 0) {
-      ['Postres', 'Tartas', 'Canapés', 'Pinchos', 'Dips y patés', 'Bocados calientes', 'España', 'Japón', 'Francia', 'Estonia', 'Italia', 'México']
-        .forEach(t => terms.add(t));
-    }
+  <!-- Cinta infinita -->
+  <div class="marquee-wrap landing-layer" aria-hidden="true">
+    <div id="marqueeTrack" class="marquee-track"></div>
+  </div>
 
-    const list = [...terms].slice(0, 22);
-    const chunk = list.map(t => `<span class="marquee-item">${escapeHtml(t)}</span>`).join('');
-    // Duplicar pista para desplazamiento infinito sin salto
-    track.innerHTML = chunk + chunk;
-  }
+  <!-- Cajón lateral unificado de favoritas -->
+  <div id="favsDrawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="favsDrawerTitle" onclick="if (event.target === this) window._landing.closeFavsDrawer()">
+    <aside class="favs-drawer">
+      <div class="drawer-header">
+        <h2 id="favsDrawerTitle">Todas mis favoritas</h2>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window._landing.closeFavsDrawer()">Cerrar</button>
+      </div>
+      <div id="favsDrawerTabs" class="drawer-tabs"></div>
+      <div id="favsDrawerBody" class="drawer-body"></div>
+    </aside>
+  </div>
 
-  function bindPortalInteractions() {
-    const body = document.body;
-    const halo = document.getElementById('cursorHalo');
-
-    document.querySelectorAll('.portal-card').forEach(card => {
-      const mood = card.dataset.moodTrigger;
-
-      const enterMood = () => body.setAttribute('data-mood', mood);
-      const leaveMood = () => body.removeAttribute('data-mood');
-
-      card.addEventListener('mouseenter', () => {
-        enterMood();
-        if (halo) halo.classList.add('is-active');
+  <script src="collections.js"></script>
+  <script src="landing.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
-      card.addEventListener('focusin', enterMood);
-      card.addEventListener('mouseleave', () => {
-        leaveMood();
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-        if (halo) halo.classList.remove('is-active');
-      });
-      card.addEventListener('focusout', leaveMood);
-
-      if (FINE_POINTER && !REDUCED_MOTION) {
-        card.addEventListener('mousemove', e => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width;
-          const y = (e.clientY - rect.top) / rect.height;
-          const rx = (0.5 - y) * 9;
-          const ry = (x - 0.5) * 11;
-          card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-          card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-          card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
-          card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
-        });
-      }
-    });
-  }
-
-  function bindAmbientCursorAndParallax() {
-    if (!FINE_POINTER || REDUCED_MOTION) return;
-
-    const halo = document.getElementById('cursorHalo');
-    const watermark = document.getElementById('parallaxWatermark');
-
-    let targetX = -100, targetY = -100;
-    let curX = -100, curY = -100;
-
-    document.addEventListener('mousemove', e => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-      if (watermark) {
-        const px = (e.clientX / window.innerWidth - 0.5) * -28;
-        const py = (e.clientY / window.innerHeight - 0.5) * -22;
-        watermark.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
-      }
-    });
-
-    function loop() {
-      curX += (targetX - curX) * 0.16;
-      curY += (targetY - curY) * 0.16;
-      if (halo) {
-        halo.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
-      }
-      requestAnimationFrame(loop);
     }
-    requestAnimationFrame(loop);
-  }
-
-  /* ── Buscador global instantáneo ── */
-  function bindGlobalSearch() {
-    const input = document.getElementById('globalSearchInput');
-    const resultsBox = document.getElementById('globalSearchResults');
-    if (!input || !resultsBox) return;
-
-    const run = () => {
-      const q = input.value.toLowerCase().trim();
-      if (q.length < 2) {
-        resultsBox.classList.remove('open');
-        resultsBox.innerHTML = '';
-        return;
-      }
-
-      const matches = ALL_INDEX.filter(r => r._hay.includes(q)).slice(0, 10);
-      if (matches.length === 0) {
-        resultsBox.innerHTML = `<div class="gsearch-empty">Sin coincidencias para «${escapeHtml(input.value)}».</div>`;
-      } else {
-        resultsBox.innerHTML = matches.map(r => `
-          <a class="gsearch-item" href="${escapeHtml(r._href)}#receta=${r.id}">
-            <span>
-              <span class="gsearch-item-title">${escapeHtml(r.title)}</span>
-              <span class="gsearch-item-meta tabular">${escapeHtml(r.country)} · ${escapeHtml(r.type)} · ${r.totalMin} min</span>
-            </span>
-            <span class="col-pill" style="color:${escapeHtml(r._accent)};background-color:${escapeHtml(r._soft)};">${escapeHtml(r._colShort)}</span>
-          </a>`).join('');
-      }
-      resultsBox.classList.add('open');
-    };
-
-    input.addEventListener('input', run);
-    input.addEventListener('focus', run);
-
-    document.addEventListener('click', e => {
-      if (!e.target.closest('.gsearch-wrap')) {
-        resultsBox.classList.remove('open');
-      }
-    });
-
-    document.addEventListener('keydown', e => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        input.focus();
-      }
-      if (e.key === 'Escape') {
-        resultsBox.classList.remove('open');
-        closeFavsDrawer();
-      }
-    });
-  }
-
-  /* ── Cajón unificado de favoritas ── */
-  function openFavsDrawer() {
-    renderFavsDrawer();
-    const drawer = document.getElementById('favsDrawerBackdrop');
-    if (drawer) {
-      drawer.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-  }
-
-  function closeFavsDrawer() {
-    const drawer = document.getElementById('favsDrawerBackdrop');
-    if (drawer) {
-      drawer.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-  }
-
-  function renderFavsDrawer() {
-    const tabsEl = document.getElementById('favsDrawerTabs');
-    const bodyEl = document.getElementById('favsDrawerBody');
-    if (!tabsEl || !bodyEl) return;
-
-    const total = getTotalFavCount();
-    tabsEl.innerHTML = [
-      `<button type="button" class="btn btn-sm ${favFilter === 'all' ? 'btn-primary' : 'btn-outline'}" onclick="window._landing.setFavFilter('all')">Todas (<span class="tabular">${total}</span>)</button>`,
-      ...COLLECTIONS.map(col => {
-        const count = loadFavs(col.storage.favsKey).length;
-        return `<button type="button" class="btn btn-sm ${favFilter === col.id ? 'btn-primary' : 'btn-outline'}" onclick="window._landing.setFavFilter('${escapeHtml(col.id)}')">${escapeHtml(col.shortTitle)} (<span class="tabular">${count}</span>)</button>`;
-      })
-    ].join('');
-
-    const rows = [];
-    COLLECTIONS.forEach(col => {
-      if (favFilter !== 'all' && favFilter !== col.id) return;
-      const favIds = loadFavs(col.storage.favsKey);
-      const recipes = DATA_BY_COL[col.id] || [];
-      favIds.forEach(id => {
-        const rec = recipes.find(r => r.id === id);
-        rows.push({
-          col,
-          id,
-          title: rec ? rec.title : `Receta #${id} (pendiente de cargar JSON)`,
-          meta: rec ? `${rec.country} · ${rec.type} · ${rec.totalMin} min` : col.title,
-          href: `${col.href}#receta=${id}`
-        });
-      });
-    });
-
-    if (rows.length === 0) {
-      bodyEl.innerHTML = `<div class="gsearch-empty">Aún no tienes recetas guardadas aquí. Entra en cualquier recetario y marca con ♡ tus favoritas.</div>`;
-      return;
-    }
-
-    bodyEl.innerHTML = rows.map(item => `
-      <div class="fav-row">
-        <a class="fav-row-link" href="${escapeHtml(item.href)}">
-          <span class="fav-row-title">${escapeHtml(item.title)}</span>
-          <span class="fav-row-meta tabular">
-            <strong style="color:${escapeHtml(item.col.accent)};">${escapeHtml(item.col.shortTitle)}</strong> · ${escapeHtml(item.meta)}
-          </span>
-        </a>
-        <button type="button" class="btn btn-ghost btn-sm" aria-label="Quitar de favoritas" onclick="window._landing.removeFav('${escapeHtml(item.col.id)}', ${item.id})">Quitar</button>
-      </div>`).join('');
-  }
-
-  function removeFav(colId, id) {
-    const col = COLLECTIONS.find(c => c.id === colId);
-    if (!col) return;
-    const next = loadFavs(col.storage.favsKey).filter(x => x !== id);
-    localStorage.setItem(col.storage.favsKey, JSON.stringify(next));
-    updateGlobalFavBadge();
-    renderFavsDrawer();
-    renderPortals();
-  }
-
-  function setFavFilter(val) {
-    favFilter = val;
-    renderFavsDrawer();
-  }
-
-  async function init() {
-    updateGlobalFavBadge();
-    bindGlobalSearch();
-    bindAmbientCursorAndParallax();
-    renderPortals(); // Pintar de inmediato antes de esperar red
-
-    await Promise.all(
-      COLLECTIONS.map(async col => {
-        const chunks = await Promise.all(
-          col.dataFiles.map(f =>
-            fetch(f)
-              .then(res => (res.ok ? res.json() : []))
-              .catch(() => [])
-          )
-        );
-        const list = chunks.flat().filter(r => r && typeof r === 'object' && r.id !== undefined);
-        DATA_BY_COL[col.id] = list;
-        list.forEach(r => {
-          ALL_INDEX.push({
-            id: r.id,
-            title: r.title,
-            country: r.country || '',
-            type: r.type || '',
-            totalMin: r.totalMin || 0,
-            _colShort: col.shortTitle,
-            _href: col.href,
-            _accent: col.accent,
-            _soft: col.accentSoft,
-            _hay: [r.title, r.country, r.type, r.desc, ...(r.ingredients || []).map(i => i.name)].join(' ').toLowerCase()
-          });
-        });
-      })
-    );
-
-    const uniqueCountries = new Set(ALL_INDEX.map(r => r.country).filter(Boolean)).size;
-    animateCounter(document.getElementById('metricRecipes'), ALL_INDEX.length);
-    animateCounter(document.getElementById('metricCountries'), uniqueCountries);
-    animateCounter(document.getElementById('metricCollections'), COLLECTIONS.length);
-
-    renderPortals();
-    renderMarquee();
-  }
-
-  window._landing = { openFavsDrawer, closeFavsDrawer, removeFav, setFavFilter };
-  init();
-})();
+  </script>
+</body>
+</html>
