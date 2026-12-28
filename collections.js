@@ -19,16 +19,9 @@ window.RECETARIOS = [
       'data/postres/recetas_3.json',
       'data/postres/recetas_4.json'
     ],
-    storage: {
-      favsKey: 'recetario_favs',
-      notePrefix: 'recetario_note_'
-    },
+    storage: { favsKey: 'recetario_favs', notePrefix: 'recetario_note_' },
     scalerMode: 'multiplier',
-    features: {
-      extraFilters: false,
-      partyPlanner: false,
-      picoteoGuide: false
-    },
+    features: { extraFilters: false, partyPlanner: false, picoteoGuide: false },
     categories: [
       'Tartas y Pasteles',
       'Bizcochos y Masas Horneadas',
@@ -66,16 +59,9 @@ window.RECETARIOS = [
       'data/aperitivos/aperitivos_3.json',
       'data/aperitivos/aperitivos_4.json'
     ],
-    storage: {
-      favsKey: 'recetario_aperitivos_favs',
-      notePrefix: 'recetario_aperitivos_note_'
-    },
+    storage: { favsKey: 'recetario_aperitivos_favs', notePrefix: 'recetario_aperitivos_note_' },
     scalerMode: 'units',
-    features: {
-      extraFilters: true,
-      partyPlanner: true,
-      picoteoGuide: true
-    },
+    features: { extraFilters: true, partyPlanner: true, picoteoGuide: true },
     categories: [
       'Canapés y tostas',
       'Pinchos y brochetas',
@@ -95,12 +81,10 @@ window.RECETARIOS = [
   }
 ];
 
-/*
-  PLANTILLA PARA FUTUROS RECETARIOS:
-  1. Copia un bloque de arriba y cambia id, orderNumber, title, href, theme, accent, dataFiles y storage.
-  2. Añade una regla [data-theme="tu-tema"] en styles.css (3 variables CSS).
-  3. Duplica postres.html como tu-seccion.html y cambia data-collection="tu-tema".
-*/
+/* PLANTILLA PARA FUTUROS RECETARIOS:
+1. Copia un bloque de arriba y cambia id, orderNumber, title, href, theme, accent, dataFiles y storage.
+2. Añade una regla [data-theme="tu-tema"] en styles.css (4 variables CSS) y data-mood en landing.css.
+3. Duplica postres.html como tu-seccion.html y cambia data-collection="tu-id" (debe coincidir con el campo id). */
 
 window.getCollectionById = function (id) {
   return window.RECETARIOS.find(c => c.id === id) || window.RECETARIOS[0];
