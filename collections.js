@@ -80,11 +80,10 @@ window.RECETARIOS = [
     footerText: 'Recetario doméstico de aperitivos con cantidades por unidades y guía para reuniones.'
   }
 ];
-
 /* PLANTILLA PARA FUTUROS RECETARIOS:
 1. Copia un bloque de arriba y cambia id, orderNumber, title, href, theme, accent, dataFiles y storage.
-2. Añade una regla [data-theme="tu-tema"] en styles.css (4 variables CSS) y data-mood en landing.css.
-3. Duplica postres.html como tu-seccion.html y cambia data-collection="tu-id" (debe coincidir con el campo id). */
+2. Añade una regla [data-theme="tu-tema"] en styles.css (4 variables CSS).
+3. Duplica postres.html como tu-seccion.html y cambia data-collection="tu-id". */
 
 window.getCollectionById = function (id) {
   return window.RECETARIOS.find(c => c.id === id) || window.RECETARIOS[0];
