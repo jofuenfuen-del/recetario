@@ -1,412 +1,198 @@
-(function () {
-  const COLLECTIONS = window.RECETARIOS || [];
-  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FINE_POINTER = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  const DATA_BY_COL = {};
-  let ALL_INDEX = [];
-  let favFilter = 'all';
-
-  function escapeHtml(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function loadFavs(key) {
-    try {
-      const arr = JSON.parse(localStorage.getItem(key) || '[]');
-      return Array.isArray(arr) ? arr : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function getTotalFavCount() {
-    return COLLECTIONS.reduce((sum, col) => sum + loadFavs(col.storage.favsKey).length, 0);
-  }
-
-  function updateGlobalFavBadge() {
-    const count = getTotalFavCount();
-    const el = document.getElementById('globalFavCount');
-    if (el) el.textContent = count;
-  }
-
-  function animateCounter(el, target) {
-    if (!el) return;
-    if (REDUCED_MOTION || target === 0) {
-      el.textContent = String(target);
-      return;
-    }
-    const duration = 900;
-    const start = performance.now();
-    function tick(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = String(Math.round(target * eased));
-      if (t < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  function pickDeckItems(recipes, fallbackLabels) {
-    if (recipes.length >= 3) {
-      // Elegir 3 recetas variadas de distintos tipos
-      const seen = new Set();
-      const picks = [];
-      for (const r of recipes) {
-        if (!seen.has(r.type)) {
-          seen.add(r.type);
-          picks.push(r);
-        }
-        if (picks.length === 3) break;
-      }
-      while (picks.length < 3) picks.push(recipes[picks.length]);
-      return picks;
-    }
-    return fallbackLabels.slice(0, 3).map(lbl => ({ title: lbl, img: '' }));
-  }
-
-  function renderPortals() {
-    const grid = document.getElementById('portalGrid');
-    if (!grid) return;
-
-    const cardsHtml = COLLECTIONS.map((col, idx) => {
-      const recipes = DATA_BY_COL[col.id] || [];
-      const countries = new Set(recipes.map(r => r.country).filter(Boolean)).size;
-      const favCount = loadFavs(col.storage.favsKey).length;
-      const deck = pickDeckItems(recipes, col.categories.slice(0, 3));
-
-      const statusText = recipes.length > 0
-        ? `${recipes.length} recetas · ${countries} ${countries === 1 ? 'país' : 'países'}${favCount > 0 ? ` · ${favCount} ♥` : ''}`
-        : `Pendiente de subir datos JSON`;
-
-      const sheetsHtml = deck.map((item, sIdx) => {
-        if (item.img) {
-          return `
-            <div class="mini-sheet mini-sheet-${sIdx + 1}">
-              <img src="${escapeHtml(item.img)}" referrerpolicy="no-referrer" alt="" loading="lazy" onerror="this.remove();this.parentElement.classList.add('mini-sheet-fallback');">
-              <span>${escapeHtml(item.title)}</span>
-            </div>`;
-        }
-        return `
-          <div class="mini-sheet mini-sheet-${sIdx + 1} mini-sheet-fallback">
-            <span>${escapeHtml(item.title)}</span>
-          </div>`;
-      }).join('');
-
-      return `
-        <a
-          class="portal-card"
-          href="${escapeHtml(col.href)}"
-          data-mood-trigger="${escapeHtml(col.theme)}"
-          data-cursor="ABRIR"
-          style="--card-accent:${escapeHtml(col.accent)};--card-soft:${escapeHtml(col.accentSoft)};--delay:${260 + idx * 140}ms;"
-        >
-          <div class="portal-sheen" aria-hidden="true"></div>
-
-          <div class="portal-top">
-            <span class="portal-index tabular">${escapeHtml(col.orderNumber)} / ${String(COLLECTIONS.length).padStart(2, '0')}</span>
-            <span class="portal-badge">${escapeHtml(col.badge)}</span>
-          </div>
-
-          <div class="portal-visual" aria-hidden="true">
-            <div class="mini-deck">${sheetsHtml}</div>
-          </div>
-
-          <div class="portal-bottom">
-            <h2 class="portal-title">${escapeHtml(col.title)}</h2>
-            <p class="portal-desc">${escapeHtml(col.description)}</p>
-            <div class="portal-meta tabular">
-              <span>${escapeHtml(statusText)}</span>
-              <span class="portal-arrow" aria-hidden="true">→</span>
-            </div>
-          </div>
-        </a>`;
-    }).join('');
-
-    const nextNum = String(COLLECTIONS.length + 1).padStart(2, '0');
-    const ghostHtml = `
-      <div class="portal-ghost">
-        <div>
-          <strong class="tabular">${nextNum} · Espacio reservado para nuevos recetarios</strong>
-          <p>Estructura preparada para añadir ensaladas, platos de cuchara, salsas o bebidas editando únicamente <code>collections.js</code>.</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Postres, Tartas y Bizcochos · Gran Recetario</title>
+  <meta name="description" content="Cuaderno de recetas internacionales de tartas, bizcochos, bollería y postres con escalador de raciones y equivalencias.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#F6F1E8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Postres">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body data-collection="postres" data-theme="postres">
+  <header class="site-header">
+    <div class="container">
+      <div class="header-topbar">
+        <a class="back-link" href="index.html">← Inicio</a>
+        <nav id="collectionSwitcher" class="switcher-links" aria-label="Cambiar de recetario"></nav>
+      </div>
+      <div class="header-inner">
+        <div class="header-copy">
+          <p id="pageEyebrow" class="eyebrow">Cuaderno de Repostería Internacional</p>
+          <h1 id="pageTitle">Postres, Tartas y Bizcochos</h1>
+          <p id="pageSubtitle" class="subtitle">Medidas en gramos y mililitros, escalador de raciones y sustituciones reales en España.</p>
         </div>
-        <span class="col-pill" style="color:var(--text-muted);">${COLLECTIONS.length} activos</span>
-      </div>`;
+        <nav class="header-actions" aria-label="Navegación del recetario">
+          <button type="button" id="btnAll" class="btn btn-tab active" aria-pressed="true" onclick="toggleFavView(false)">Todas</button>
+          <button type="button" id="btnFavs" class="btn btn-tab" aria-pressed="false" onclick="toggleFavView(true)">Favoritas (<span id="favCount" class="tabular">0</span>)</button>
+          <button type="button" class="btn btn-outline" onclick="openIndexModal()">Índice</button>
+          <button type="button" class="btn btn-outline" onclick="openEquivModal()">Equivalencias</button>
+        </nav>
+      </div>
+    </div>
+  </header>
 
-    grid.innerHTML = cardsHtml + ghostHtml;
-    bindPortalInteractions();
-  }
+  <main class="container main-content">
+    <section class="controls-panel" aria-label="Buscador y filtros de recetas">
+      <div class="search-row">
+        <div class="field field-search">
+          <label for="searchInput">Buscar receta, país o ingrediente</label>
+          <input type="search" id="searchInput" placeholder="Ej. cardamomo, Estonia, meronpan, almendra..." oninput="renderRecipes()">
+        </div>
+        <button type="button" class="btn btn-ghost" onclick="resetFilters()">Limpiar filtros</button>
+      </div>
 
-  function renderMarquee() {
-    const track = document.getElementById('marqueeTrack');
-    if (!track) return;
+      <div class="filters-grid">
+        <div class="field">
+          <label for="typeFilter">Categoría</label>
+          <select id="typeFilter" onchange="renderRecipes()">
+            <option value="">Todos los tipos</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="countryFilter">País o región</label>
+          <select id="countryFilter" onchange="renderRecipes()">
+            <option value="">Todos los países</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="timeFilter">Tiempo total</label>
+          <select id="timeFilter" onchange="renderRecipes()">
+            <option value="">Cualquier tiempo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="diffFilter">Dificultad</label>
+          <select id="diffFilter" onchange="renderRecipes()">
+            <option value="">Cualquier dificultad</option>
+          </select>
+        </div>
+      </div>
 
-    const terms = new Set();
-    ALL_INDEX.forEach(r => {
-      if (r.country) terms.add(r.country);
-      if (r.type) terms.add(r.type);
-    });
+      <div class="status-bar">
+        <p id="resultCounter" class="result-counter tabular" aria-live="polite">Cargando recetas...</p>
+      </div>
+    </section>
 
-    if (terms.size === 0) {
-      ['Postres', 'Tartas', 'Canapés', 'Pinchos', 'Dips y patés', 'Bocados calientes', 'España', 'Japón', 'Francia', 'Estonia', 'Italia', 'México']
-        .forEach(t => terms.add(t));
-    }
+    <section aria-label="Catálogo de recetas">
+      <div id="recipeGrid" class="recipe-grid"></div>
+    </section>
+  </main>
 
-    const list = [...terms].slice(0, 22);
-    const chunk = list.map(t => `<span class="marquee-item">${escapeHtml(t)}</span>`).join('');
-    // Duplicar pista para desplazamiento infinito sin salto
-    track.innerHTML = chunk + chunk;
-  }
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footerText">Recetario doméstico adaptado a utensilios habituales y medidas métricas.</p>
+      <p class="footer-note">Tus favoritas y notas se guardan localmente en este navegador.</p>
+    </div>
+  </footer>
 
-  function bindPortalInteractions() {
-    const body = document.body;
-    const halo = document.getElementById('cursorHalo');
+  <!-- Modal Ficha de Receta -->
+  <div id="recipeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mTitle" onclick="closeOnBackdrop(event, 'recipeModal')">
+    <div class="modal-dialog modal-recipe">
+      <div class="modal-header">
+        <h2 id="mTitle" class="modal-title">Ficha de receta</h2>
+        <div class="modal-header-actions no-print">
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Imprimir</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('recipeModal')">Cerrar</button>
+        </div>
+      </div>
+      <div id="mBody" class="modal-body"></div>
+    </div>
+  </div>
 
-    document.querySelectorAll('.portal-card').forEach(card => {
-      const mood = card.dataset.moodTrigger;
+  <!-- Modal Índice -->
+  <div id="indexModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="indexTitle" onclick="closeOnBackdrop(event, 'indexModal')">
+    <div class="modal-dialog modal-medium">
+      <div class="modal-header">
+        <h2 id="indexTitle" class="modal-title">Índice del recetario</h2>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('indexModal')">Cerrar</button>
+      </div>
+      <div id="indexBody" class="modal-body"></div>
+    </div>
+  </div>
 
-      const enterMood = () => body.setAttribute('data-mood', mood);
-      const leaveMood = () => body.removeAttribute('data-mood');
+  <!-- Modal Equivalencias -->
+  <div id="equivModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="equivTitle" onclick="closeOnBackdrop(event, 'equivModal')">
+    <div class="modal-dialog modal-medium">
+      <div class="modal-header">
+        <h2 id="equivTitle" class="modal-title">Tabla de equivalencias y horno</h2>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('equivModal')">Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <h3 class="section-title first">Volumen líquido</h3>
+        <div class="table-scroll">
+          <table class="equiv-table tabular">
+            <thead>
+              <tr><th>Medida original</th><th>Equivalencia</th><th>Mililitros</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1 cup (taza estándar)</td><td>16 tbsp</td><td>240 ml</td></tr>
+              <tr><td>¾ cup</td><td>12 tbsp</td><td>180 ml</td></tr>
+              <tr><td>½ cup</td><td>8 tbsp</td><td>120 ml</td></tr>
+              <tr><td>⅓ cup</td><td>5 tbsp + 1 tsp</td><td>80 ml</td></tr>
+              <tr><td>¼ cup</td><td>4 tbsp</td><td>60 ml</td></tr>
+              <tr><td>1 tbsp (cucharada)</td><td>3 tsp</td><td>15 ml</td></tr>
+              <tr><td>1 tsp (cucharadita)</td><td>—</td><td>5 ml</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-      card.addEventListener('mouseenter', () => {
-        enterMood();
-        if (halo) halo.classList.add('is-active');
+        <h3 class="section-title">Pesos por ingrediente (1 cup)</h3>
+        <div class="table-scroll">
+          <table class="equiv-table tabular">
+            <thead>
+              <tr><th>Ingrediente</th><th>1 cup</th><th>1 tbsp</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Harina de trigo (sin prensar)</td><td>125 g</td><td>8 g</td></tr>
+              <tr><td>Azúcar blanco</td><td>200 g</td><td>12,5 g</td></tr>
+              <tr><td>Azúcar moreno (compactado)</td><td>210 g</td><td>13 g</td></tr>
+              <tr><td>Azúcar glas</td><td>120 g</td><td>7,5 g</td></tr>
+              <tr><td>Mantequilla</td><td>225 g</td><td>14 g</td></tr>
+              <tr><td>Cacao puro en polvo</td><td>85 g</td><td>5,5 g</td></tr>
+              <tr><td>Almendra molida</td><td>100 g</td><td>6,5 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="section-title">Temperaturas de horno</h3>
+        <div class="table-scroll">
+          <table class="equiv-table tabular">
+            <thead>
+              <tr><th>Calor tradicional (°C)</th><th>Con ventilador (°C)</th><th>Fahrenheit (°F)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>150 °C</td><td>130 °C</td><td>300 °F</td></tr>
+              <tr><td>160 °C</td><td>140 °C</td><td>325 °F</td></tr>
+              <tr><td>175 °C</td><td>155 °C</td><td>350 °F</td></tr>
+              <tr><td>180 °C</td><td>160 °C</td><td>355 °F</td></tr>
+              <tr><td>190 °C</td><td>170 °C</td><td>375 °F</td></tr>
+              <tr><td>200 °C</td><td>180 °C</td><td>400 °F</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="collections.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
-      card.addEventListener('focusin', enterMood);
-      card.addEventListener('mouseleave', () => {
-        leaveMood();
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-        if (halo) halo.classList.remove('is-active');
-      });
-      card.addEventListener('focusout', leaveMood);
-
-      if (FINE_POINTER && !REDUCED_MOTION) {
-        card.addEventListener('mousemove', e => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width;
-          const y = (e.clientY - rect.top) / rect.height;
-          const rx = (0.5 - y) * 9;
-          const ry = (x - 0.5) * 11;
-          card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-          card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-          card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
-          card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
-        });
-      }
-    });
-  }
-
-  function bindAmbientCursorAndParallax() {
-    if (!FINE_POINTER || REDUCED_MOTION) return;
-
-    const halo = document.getElementById('cursorHalo');
-    const watermark = document.getElementById('parallaxWatermark');
-
-    let targetX = -100, targetY = -100;
-    let curX = -100, curY = -100;
-
-    document.addEventListener('mousemove', e => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-      if (watermark) {
-        const px = (e.clientX / window.innerWidth - 0.5) * -28;
-        const py = (e.clientY / window.innerHeight - 0.5) * -22;
-        watermark.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
-      }
-    });
-
-    function loop() {
-      curX += (targetX - curX) * 0.16;
-      curY += (targetY - curY) * 0.16;
-      if (halo) {
-        halo.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
-      }
-      requestAnimationFrame(loop);
     }
-    requestAnimationFrame(loop);
-  }
+  </script>
+</body>
+</html>
 
-  /* ── Buscador global instantáneo ── */
-  function bindGlobalSearch() {
-    const input = document.getElementById('globalSearchInput');
-    const resultsBox = document.getElementById('globalSearchResults');
-    if (!input || !resultsBox) return;
-
-    const run = () => {
-      const q = input.value.toLowerCase().trim();
-      if (q.length < 2) {
-        resultsBox.classList.remove('open');
-        resultsBox.innerHTML = '';
-        return;
-      }
-
-      const matches = ALL_INDEX.filter(r => r._hay.includes(q)).slice(0, 10);
-      if (matches.length === 0) {
-        resultsBox.innerHTML = `<div class="gsearch-empty">Sin coincidencias para «${escapeHtml(input.value)}».</div>`;
-      } else {
-        resultsBox.innerHTML = matches.map(r => `
-          <a class="gsearch-item" href="${escapeHtml(r._href)}#receta=${r.id}">
-            <span>
-              <span class="gsearch-item-title">${escapeHtml(r.title)}</span>
-              <span class="gsearch-item-meta tabular">${escapeHtml(r.country)} · ${escapeHtml(r.type)} · ${r.totalMin} min</span>
-            </span>
-            <span class="col-pill" style="color:${escapeHtml(r._accent)};background-color:${escapeHtml(r._soft)};">${escapeHtml(r._colShort)}</span>
-          </a>`).join('');
-      }
-      resultsBox.classList.add('open');
-    };
-
-    input.addEventListener('input', run);
-    input.addEventListener('focus', run);
-
-    document.addEventListener('click', e => {
-      if (!e.target.closest('.gsearch-wrap')) {
-        resultsBox.classList.remove('open');
-      }
-    });
-
-    document.addEventListener('keydown', e => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        input.focus();
-      }
-      if (e.key === 'Escape') {
-        resultsBox.classList.remove('open');
-        closeFavsDrawer();
-      }
-    });
-  }
-
-  /* ── Cajón unificado de favoritas ── */
-  function openFavsDrawer() {
-    renderFavsDrawer();
-    const drawer = document.getElementById('favsDrawerBackdrop');
-    if (drawer) {
-      drawer.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-  }
-
-  function closeFavsDrawer() {
-    const drawer = document.getElementById('favsDrawerBackdrop');
-    if (drawer) {
-      drawer.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-  }
-
-  function renderFavsDrawer() {
-    const tabsEl = document.getElementById('favsDrawerTabs');
-    const bodyEl = document.getElementById('favsDrawerBody');
-    if (!tabsEl || !bodyEl) return;
-
-    const total = getTotalFavCount();
-    tabsEl.innerHTML = [
-      `<button type="button" class="btn btn-sm ${favFilter === 'all' ? 'btn-primary' : 'btn-outline'}" onclick="window._landing.setFavFilter('all')">Todas (<span class="tabular">${total}</span>)</button>`,
-      ...COLLECTIONS.map(col => {
-        const count = loadFavs(col.storage.favsKey).length;
-        return `<button type="button" class="btn btn-sm ${favFilter === col.id ? 'btn-primary' : 'btn-outline'}" onclick="window._landing.setFavFilter('${escapeHtml(col.id)}')">${escapeHtml(col.shortTitle)} (<span class="tabular">${count}</span>)</button>`;
-      })
-    ].join('');
-
-    const rows = [];
-    COLLECTIONS.forEach(col => {
-      if (favFilter !== 'all' && favFilter !== col.id) return;
-      const favIds = loadFavs(col.storage.favsKey);
-      const recipes = DATA_BY_COL[col.id] || [];
-      favIds.forEach(id => {
-        const rec = recipes.find(r => r.id === id);
-        rows.push({
-          col,
-          id,
-          title: rec ? rec.title : `Receta #${id} (pendiente de cargar JSON)`,
-          meta: rec ? `${rec.country} · ${rec.type} · ${rec.totalMin} min` : col.title,
-          href: `${col.href}#receta=${id}`
-        });
-      });
-    });
-
-    if (rows.length === 0) {
-      bodyEl.innerHTML = `<div class="gsearch-empty">Aún no tienes recetas guardadas aquí. Entra en cualquier recetario y marca con ♡ tus favoritas.</div>`;
-      return;
-    }
-
-    bodyEl.innerHTML = rows.map(item => `
-      <div class="fav-row">
-        <a class="fav-row-link" href="${escapeHtml(item.href)}">
-          <span class="fav-row-title">${escapeHtml(item.title)}</span>
-          <span class="fav-row-meta tabular">
-            <strong style="color:${escapeHtml(item.col.accent)};">${escapeHtml(item.col.shortTitle)}</strong> · ${escapeHtml(item.meta)}
-          </span>
-        </a>
-        <button type="button" class="btn btn-ghost btn-sm" aria-label="Quitar de favoritas" onclick="window._landing.removeFav('${escapeHtml(item.col.id)}', ${item.id})">Quitar</button>
-      </div>`).join('');
-  }
-
-  function removeFav(colId, id) {
-    const col = COLLECTIONS.find(c => c.id === colId);
-    if (!col) return;
-    const next = loadFavs(col.storage.favsKey).filter(x => x !== id);
-    localStorage.setItem(col.storage.favsKey, JSON.stringify(next));
-    updateGlobalFavBadge();
-    renderFavsDrawer();
-    renderPortals();
-  }
-
-  function setFavFilter(val) {
-    favFilter = val;
-    renderFavsDrawer();
-  }
-
-  async function init() {
-    updateGlobalFavBadge();
-    bindGlobalSearch();
-    bindAmbientCursorAndParallax();
-    renderPortals(); // Pintar de inmediato antes de esperar red
-
-    await Promise.all(
-      COLLECTIONS.map(async col => {
-        const chunks = await Promise.all(
-          col.dataFiles.map(f =>
-            fetch(f)
-              .then(res => (res.ok ? res.json() : []))
-              .catch(() => [])
-          )
-        );
-        const list = chunks.flat().filter(r => r && typeof r === 'object' && r.id !== undefined);
-        DATA_BY_COL[col.id] = list;
-        list.forEach(r => {
-          ALL_INDEX.push({
-            id: r.id,
-            title: r.title,
-            country: r.country || '',
-            type: r.type || '',
-            totalMin: r.totalMin || 0,
-            _colShort: col.shortTitle,
-            _href: col.href,
-            _accent: col.accent,
-            _soft: col.accentSoft,
-            _hay: [r.title, r.country, r.type, r.desc, ...(r.ingredients || []).map(i => i.name)].join(' ').toLowerCase()
-          });
-        });
-      })
-    );
-
-    const uniqueCountries = new Set(ALL_INDEX.map(r => r.country).filter(Boolean)).size;
-    animateCounter(document.getElementById('metricRecipes'), ALL_INDEX.length);
-    animateCounter(document.getElementById('metricCountries'), uniqueCountries);
-    animateCounter(document.getElementById('metricCollections'), COLLECTIONS.length);
-
-    renderPortals();
-    renderMarquee();
-  }
-
-  window._landing = { openFavsDrawer, closeFavsDrawer, removeFav, setFavFilter };
-  init();
-})();
