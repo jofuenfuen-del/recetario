@@ -10,7 +10,6 @@
   let currentUnits = 12;
   let lastTriggerEl = null;
 
-  // Estado del planificador de picoteo
   let plannerGuests = 6;
   let plannerOccasion = 'coctel';
   let plannerMode = 'all';
@@ -61,12 +60,11 @@
     const searchInput = document.getElementById('searchInput');
     if (searchInput) searchInput.placeholder = CONFIG.searchPlaceholder;
 
-    // Selector rápido superior entre todos los recetarios
     const switcher = document.getElementById('collectionSwitcher');
     if (switcher && Array.isArray(window.RECETARIOS)) {
       switcher.innerHTML = window.RECETARIOS.map(col => {
         const isActive = col.id === CONFIG.id;
-        return `<a class="switcher-pill ${isActive ? 'active' : ''}" href="${escapeHtml(col.href)}" style="${isActive ? '' : `color:var(--text-muted);`}">
+        return `<a class="switcher-pill ${isActive ? 'active' : ''}" href="${escapeHtml(col.href)}">
           <span class="switcher-dot" style="background-color:${escapeHtml(col.accent)};"></span>
           ${escapeHtml(col.shortTitle)}
         </a>`;
@@ -105,7 +103,7 @@
 
   function handleInitialHash() {
     const hash = window.location.hash || '';
-    const matchRecipe = hash.match(/receta=(\d+)/);
+    const matchRecipe = hash.match(/receta[=-](\d+)/);
     if (matchRecipe) {
       const id = Number(matchRecipe[1]);
       if (RECIPES.some(r => r.id === id)) {
@@ -327,7 +325,6 @@
     }).join('');
   }
 
-  // Delegación de eventos en la rejilla (evita problemas con comillas en títulos)
   document.addEventListener('click', e => {
     const favBtn = e.target.closest('[data-fav-id]');
     if (favBtn) {
@@ -460,10 +457,15 @@
         </div>`;
     }
 
+    const prepParts = [];
+    if (r.noCook) prepParts.push('Sin cocción');
+    if (r.advance) prepParts.push(r.advance);
+    const prepLabel = prepParts.length ? prepParts.join(' · ') : '—';
+
     const extraStrip = CONFIG.features.extraFilters
       ? `
         <div class="info-item"><strong>Servicio</strong>${escapeHtml(r.temp || '—')}</div>
-        <div class="info-item"><strong>Preparación</strong>${escapeHtml(r.noCook ? 'Sin cocción' : (r.advance || '—'))}</div>`
+        <div class="info-item"><strong>Preparación</strong>${escapeHtml(prepLabel)}</div>`
       : '';
 
     document.getElementById('mBody').innerHTML = `
@@ -574,7 +576,6 @@
     openModal('equivModal');
   }
 
-  /* ── Planificador inteligente de picoteo ── */
   function pickRandom(pool, excludeIds) {
     const clean = pool.filter(r => !excludeIds.has(r.id));
     const list = clean.length ? clean : pool;
@@ -738,7 +739,7 @@
     el.classList.remove('open');
     const anyOpen = document.querySelector('.modal-backdrop.open');
     if (!anyOpen) document.body.style.overflow = '';
-    if (id === 'recipeModal' && history.replaceState && window.location.hash.includes('receta=')) {
+    if (id === 'recipeModal' && history.replaceState && /receta[=-]/.test(window.location.hash)) {
       history.replaceState(null, '', window.location.pathname + window.location.search);
     }
     if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
@@ -762,7 +763,6 @@
     });
   }
 
-  // Exponer funciones públicas para controles HTML
   window.toggleFavView = toggleFavView;
   window.resetFilters = resetFilters;
   window.renderRecipes = renderRecipes;
@@ -771,14 +771,7 @@
   window.openPlannerModal = openPlannerModal;
   window.closeModal = closeModal;
   window.closeOnBackdrop = closeOnBackdrop;
-  window._app = {
-    setScale,
-    setUnits,
-    openEquivModal,
-    rerollPlannerSlot,
-    generatePlannerMenu,
-    openRecipeFromPlanner
-  };
+  window._app = { setScale, setUnits, openEquivModal, rerollPlannerSlot, generatePlannerMenu, openRecipeFromPlanner };
 
   init();
 })();
