@@ -51,6 +51,7 @@
   background: rgba(166, 67, 34, 0.24);
   transform: translate(6%, 8%) scale(1.08);
 }
+
 .landing-body[data-mood="postres"] .ambient-orb-2 {
   background: rgba(212, 146, 86, 0.18);
   transform: translate(-5%, -4%) scale(0.95);
@@ -60,6 +61,7 @@
   background: rgba(63, 94, 54, 0.24);
   transform: translate(18%, 6%) scale(1.08);
 }
+
 .landing-body[data-mood="aperitivos"] .ambient-orb-2 {
   background: rgba(154, 168, 92, 0.18);
   transform: translate(-8%, -6%) scale(1.04);
@@ -113,8 +115,7 @@
     border-radius: 50%;
     pointer-events: none;
     transform: translate3d(-100px, -100px, 0);
-    transition: width 260ms var(--ease), height 260ms var(--ease), margin 260ms var(--ease),
-                background-color 260ms var(--ease), border-color 260ms var(--ease), opacity 220ms var(--ease);
+    transition: width 260ms var(--ease), height 260ms var(--ease), margin 260ms var(--ease), background-color 260ms var(--ease), border-color 260ms var(--ease), opacity 220ms var(--ease);
   }
 
   .cursor-halo.is-active {
@@ -320,13 +321,23 @@
 }
 
 @keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes fadeInScale {
-  from { opacity: 0; transform: scale(0.84) rotate(-8deg); }
-  to { opacity: 1; transform: scale(1) rotate(0deg); }
+  from {
+    opacity: 0;
+    transform: scale(0.84) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 /* Contadores rápidos del hero */
@@ -342,8 +353,14 @@
 }
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .metric-item strong {
@@ -415,7 +432,9 @@
 }
 
 @media (min-width: 640px) {
-  .kbd-hint { display: inline-block; }
+  .kbd-hint {
+    display: inline-block;
+  }
 }
 
 .gsearch-results {
@@ -510,7 +529,6 @@
   --ry: 0deg;
   --mx: 50%;
   --my: 50%;
-
   position: relative;
   display: flex;
   flex-direction: column;
@@ -559,11 +577,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-    420px circle at var(--mx) var(--my),
-    var(--card-soft),
-    transparent 62%
-  );
+  background: radial-gradient(420px circle at var(--mx) var(--my), var(--card-soft), transparent 62%);
   opacity: 0;
   transition: opacity 320ms var(--ease);
   z-index: 0;
@@ -669,13 +683,32 @@
   line-height: 1.2;
 }
 
-.mini-sheet-1 { transform: translate(-22px, 10px) rotate(-8deg) scale(0.92); opacity: 0.78; }
-.mini-sheet-2 { transform: translate(22px, 8px) rotate(7deg) scale(0.94); opacity: 0.85; }
-.mini-sheet-3 { transform: translate(0, 0) rotate(-1deg); border-color: var(--card-accent); }
+.mini-sheet-1 {
+  transform: translate(-22px, 10px) rotate(-8deg) scale(0.92);
+  opacity: 0.78;
+}
 
-.portal-card:hover .mini-sheet-1 { transform: translate(-56px, 6px) rotate(-16deg) scale(0.94); }
-.portal-card:hover .mini-sheet-2 { transform: translate(56px, 4px) rotate(14deg) scale(0.96); }
-.portal-card:hover .mini-sheet-3 { transform: translate(0, -10px) rotate(0deg) scale(1.04); }
+.mini-sheet-2 {
+  transform: translate(22px, 8px) rotate(7deg) scale(0.94);
+  opacity: 0.85;
+}
+
+.mini-sheet-3 {
+  transform: translate(0, 0) rotate(-1deg);
+  border-color: var(--card-accent);
+}
+
+.portal-card:hover .mini-sheet-1 {
+  transform: translate(-56px, 6px) rotate(-16deg) scale(0.94);
+}
+
+.portal-card:hover .mini-sheet-2 {
+  transform: translate(56px, 4px) rotate(14deg) scale(0.96);
+}
+
+.portal-card:hover .mini-sheet-3 {
+  transform: translate(0, -10px) rotate(0deg) scale(1.04);
+}
 
 .mini-sheet-fallback {
   background: linear-gradient(135deg, var(--card-soft) 0%, var(--surface-alt) 100%);
@@ -684,7 +717,9 @@
   text-align: center;
 }
 
-.mini-sheet-fallback::after { display: none; }
+.mini-sheet-fallback::after {
+  display: none;
+}
 
 .mini-sheet-fallback span {
   color: var(--card-accent);
@@ -810,8 +845,12 @@
 }
 
 @keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Cajón lateral de favoritas unificadas */
@@ -840,8 +879,12 @@
 }
 
 @keyframes drawerSlide {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 .drawer-header {
@@ -916,6 +959,8 @@
   .portal-card {
     opacity: 1 !important;
     transform: none !important;
+    translate: none !important;
+    scale: none !important;
     animation: none !important;
   }
 
