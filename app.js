@@ -102,17 +102,22 @@
   }
 
   function handleInitialHash() {
-    const hash = window.location.hash || '';
-    const matchRecipe = hash.match(/receta[=-](\d+)/);
-    if (matchRecipe) {
-      const id = Number(matchRecipe[1]);
-      if (RECIPES.some(r => r.id === id)) {
-        openRecipe(id);
-      }
-    } else if (hash.includes('favs=1')) {
-      toggleFavView(true);
+  const hash = window.location.hash || '';
+  const matchRecipe = hash.match(/receta[=-](\d+)/);
+  if (matchRecipe) {
+    const id = Number(matchRecipe[1]);
+    if (RECIPES.some(r => r.id === id)) {
+      openRecipe(id);
     }
+  } else if (hash.includes('favs=1')) {
+    toggleFavView(true);
   }
+}
+
+// Dentro de closeModal(id):
+if (id === 'recipeModal' && history.replaceState && /receta[=-]\d+/.test(window.location.hash)) {
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+}
 
   function populateFiltersWithCounts() {
     const countryCounts = {};
@@ -460,12 +465,11 @@
     const prepParts = [];
     if (r.noCook) prepParts.push('Sin cocción');
     if (r.advance) prepParts.push(r.advance);
-    const prepLabel = prepParts.length ? prepParts.join(' · ') : '—';
 
     const extraStrip = CONFIG.features.extraFilters
       ? `
         <div class="info-item"><strong>Servicio</strong>${escapeHtml(r.temp || '—')}</div>
-        <div class="info-item"><strong>Preparación</strong>${escapeHtml(prepLabel)}</div>`
+        <div class="info-item"><strong>Preparación</strong>${escapeHtml(prepParts.join(' · ') || '—')}</div>`
       : '';
 
     document.getElementById('mBody').innerHTML = `
