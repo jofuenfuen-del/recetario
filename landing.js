@@ -55,6 +55,7 @@
 
   function pickDeckItems(recipes, fallbackLabels) {
     if (recipes.length >= 3) {
+      // Elegir 3 recetas variadas de distintos tipos
       const seen = new Set();
       const picks = [];
       for (const r of recipes) {
@@ -159,6 +160,7 @@
 
     const list = [...terms].slice(0, 22);
     const chunk = list.map(t => `<span class="marquee-item">${escapeHtml(t)}</span>`).join('');
+    // Duplicar pista para desplazamiento infinito sin salto
     track.innerHTML = chunk + chunk;
   }
 
@@ -166,11 +168,6 @@
     const body = document.body;
     const halo = document.getElementById('cursorHalo');
     const cursorLabel = halo ? halo.querySelector('.cursor-label') : null;
-card.addEventListener('mouseenter', () => {
-  enterMood();
-  if (cursorLabel) cursorLabel.textContent = card.dataset.cursor || 'ABRIR';
-  if (halo) halo.classList.add('is-active');
-});
 
     document.querySelectorAll('.portal-card').forEach(card => {
       const mood = card.dataset.moodTrigger;
@@ -180,12 +177,8 @@ card.addEventListener('mouseenter', () => {
 
       card.addEventListener('mouseenter', () => {
         enterMood();
-        if (halo) {
-          if (cursorLabel && card.dataset.cursor) {
-            cursorLabel.textContent = card.dataset.cursor;
-          }
-          halo.classList.add('is-active');
-        }
+        if (cursorLabel) cursorLabel.textContent = card.dataset.cursor || 'ABRIR';
+        if (halo) halo.classList.add('is-active');
       });
       card.addEventListener('focusin', enterMood);
       card.addEventListener('mouseleave', () => {
@@ -242,6 +235,7 @@ card.addEventListener('mouseenter', () => {
     requestAnimationFrame(loop);
   }
 
+  /* ── Buscador global instantáneo ── */
   function bindGlobalSearch() {
     const input = document.getElementById('globalSearchInput');
     const resultsBox = document.getElementById('globalSearchResults');
@@ -259,14 +253,14 @@ card.addEventListener('mouseenter', () => {
       if (matches.length === 0) {
         resultsBox.innerHTML = `<div class="gsearch-empty">Sin coincidencias para «${escapeHtml(input.value)}».</div>`;
       } else {
-resultsBox.innerHTML = matches.map(r => `
-  <a class="gsearch-item" role="option" href="${escapeHtml(r._href)}#receta=${r.id}">
-    <span>
-      <span class="gsearch-item-title">${escapeHtml(r.title)}</span>
-      <span class="gsearch-item-meta tabular">${escapeHtml(r.country)} · ${escapeHtml(r.type)} · ${r.totalMin} min</span>
-    </span>
-    <span class="col-pill" style="color:${escapeHtml(r._accent)};background-color:${escapeHtml(r._soft)};">${escapeHtml(r._colShort)}</span>
-  </a>`).join('');
+        resultsBox.innerHTML = matches.map(r => `
+          <a class="gsearch-item" role="option" href="${escapeHtml(r._href)}#receta=${r.id}">
+            <span>
+              <span class="gsearch-item-title">${escapeHtml(r.title)}</span>
+              <span class="gsearch-item-meta tabular">${escapeHtml(r.country)} · ${escapeHtml(r.type)} · ${r.totalMin} min</span>
+            </span>
+            <span class="col-pill" style="color:${escapeHtml(r._accent)};background-color:${escapeHtml(r._soft)};">${escapeHtml(r._colShort)}</span>
+          </a>`).join('');
       }
       resultsBox.classList.add('open');
     };
@@ -291,29 +285,28 @@ resultsBox.innerHTML = matches.map(r => `
       }
     });
   }
-  
-let lastFavsTriggerEl = null;
 
-function openFavsDrawer(triggerEl) {
-  lastFavsTriggerEl = triggerEl || document.activeElement;
-  renderFavsDrawer();
-  const drawer = document.getElementById('favsDrawerBackdrop');
-  if (drawer) {
-    drawer.classList.add('open');
-    document.body.style.overflow = 'hidden';
+  /* ── Cajón unificado de favoritas ── */
+  function openFavsDrawer(triggerEl) {
+    lastFavsTriggerEl = triggerEl || document.activeElement;
+    renderFavsDrawer();
+    const drawer = document.getElementById('favsDrawerBackdrop');
+    if (drawer) {
+      drawer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
   }
-}
 
-function closeFavsDrawer() {
-  const drawer = document.getElementById('favsDrawerBackdrop');
-  if (!drawer || !drawer.classList.contains('open')) return;
-  drawer.classList.remove('open');
-  document.body.style.overflow = '';
-  if (lastFavsTriggerEl && typeof lastFavsTriggerEl.focus === 'function') {
-    lastFavsTriggerEl.focus();
-    lastFavsTriggerEl = null;
+  function closeFavsDrawer() {
+    const drawer = document.getElementById('favsDrawerBackdrop');
+    if (!drawer || !drawer.classList.contains('open')) return;
+    drawer.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFavsTriggerEl && typeof lastFavsTriggerEl.focus === 'function') {
+      lastFavsTriggerEl.focus();
+      lastFavsTriggerEl = null;
+    }
   }
-}
 
   function renderFavsDrawer() {
     const tabsEl = document.getElementById('favsDrawerTabs');
@@ -378,16 +371,11 @@ function closeFavsDrawer() {
     renderFavsDrawer();
   }
 
-  window.addEventListener('pageshow', () => {
-    updateGlobalFavBadge();
-    renderPortals();
-  });
-
   async function init() {
     updateGlobalFavBadge();
     bindGlobalSearch();
     bindAmbientCursorAndParallax();
-    renderPortals();
+    renderPortals(); // Pintar de inmediato antes de esperar red
 
     await Promise.all(
       COLLECTIONS.map(async col => {
@@ -426,16 +414,17 @@ function closeFavsDrawer() {
     renderMarquee();
   }
 
-  window._landing = { openFavsDrawer, closeFavsDrawer, removeFav, setFavFilter };
   window.addEventListener('pageshow', event => {
-  if (event.persisted) {
-    updateGlobalFavBadge();
-    renderPortals();
-    const drawer = document.getElementById('favsDrawerBackdrop');
-    if (drawer && drawer.classList.contains('open')) {
-      renderFavsDrawer();
+    if (event.persisted) {
+      updateGlobalFavBadge();
+      renderPortals();
+      const drawer = document.getElementById('favsDrawerBackdrop');
+      if (drawer && drawer.classList.contains('open')) {
+        renderFavsDrawer();
+      }
     }
-  }
-});
+  });
+
+  window._landing = { openFavsDrawer, closeFavsDrawer, removeFav, setFavFilter };
   init();
 })();
