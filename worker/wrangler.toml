@@ -1,0 +1,24 @@
+name = "recetario-editorial-ai"
+main = "src/index.js"
+compatibility_date = "2025-01-15"
+
+[ai]
+binding = "AI"
+
+[vars]
+# Lista exacta de orígenes permitidos separados por comas (sin barra final, nunca "*")
+ALLOWED_ORIGINS = "https://jofuenfuen-del.github.io/recetario,http://localhost:8787,http://127.0.0.1:8787,https://sites.google.com/view/recetario-lembitu"
+# Modelo fijo verificado activo en Cloudflare Workers AI (nunca aceptado desde el cliente)
+AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+# Presupuesto diario bajo el plan gratuito de 10.000 Neurons/día (reset 00:00 UTC)
+DAILY_NEURON_BUDGET = "8500"
+# Tope conservador de consultas diarias (~250 consultas/día con margen de seguridad)
+DAILY_REQUEST_LIMIT = "250"
+# Límite por IP (CF-Connecting-IP) y minuto para evitar abuso
+RATE_LIMIT_PER_MIN = "20"
+
+# Opcional (recomendado en producción con tráfico alto): KV distribuido para rate-limit y cuota diaria
+# Nota: el patrón get/put en KV no es atómico y consume 3 lecturas + 3 escrituras por consulta válida.
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT_KV"
+# id = "REEMPLAZAR_CON_ID_KV"

@@ -10,13 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <meta name="theme-color" content="#F6F1E8">
+  <meta name="recetario-ai-url" content="https://recetario-editorial-ai.lembitu.workers.dev">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Postres">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 </head>
 <body data-collection="postres" data-theme="postres">
   <header class="site-header">
@@ -130,9 +131,9 @@
       <div class="modal-body">
         <h3 class="section-title first">Volumen líquido</h3>
         <div class="table-scroll">
-          <table class="equiv-table tabular">
+          <table class="equiv-table tabular" aria-label="Equivalencias de volumen líquido">
             <thead>
-              <tr><th>Medida original</th><th>Equivalencia</th><th>Mililitros</th></tr>
+              <tr><th scope="col">Medida original</th><th scope="col">Equivalencia</th><th scope="col">Mililitros</th></tr>
             </thead>
             <tbody>
               <tr><td>1 cup (taza estándar)</td><td>16 tbsp</td><td>240 ml</td></tr>
@@ -148,9 +149,9 @@
 
         <h3 class="section-title">Pesos por ingrediente (1 cup)</h3>
         <div class="table-scroll">
-          <table class="equiv-table tabular">
+          <table class="equiv-table tabular" aria-label="Pesos por ingrediente para 1 cup">
             <thead>
-              <tr><th>Ingrediente</th><th>1 cup</th><th>1 tbsp</th></tr>
+              <tr><th scope="col">Ingrediente</th><th scope="col">1 cup</th><th scope="col">1 tbsp</th></tr>
             </thead>
             <tbody>
               <tr><td>Harina de trigo (sin prensar)</td><td>125 g</td><td>8 g</td></tr>
@@ -166,9 +167,9 @@
 
         <h3 class="section-title">Temperaturas de horno</h3>
         <div class="table-scroll">
-          <table class="equiv-table tabular">
+          <table class="equiv-table tabular" aria-label="Equivalencias de temperaturas de horno">
             <thead>
-              <tr><th>Calor tradicional (°C)</th><th>Con ventilador (°C)</th><th>Fahrenheit (°F)</th></tr>
+              <tr><th scope="col">Calor tradicional (°C)</th><th scope="col">Con ventilador (°C)</th><th scope="col">Fahrenheit (°F)</th></tr>
             </thead>
             <tbody>
               <tr><td>150 °C</td><td>130 °C</td><td>300 °F</td></tr>
@@ -185,6 +186,7 @@
   </div>
 
   <script src="collections.js"></script>
+  <script src="ai-client.js"></script>
   <script src="app.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
@@ -195,3 +197,4 @@
   </script>
 </body>
 </html>
+https://recetario-editorial-ai.lembitu.workers.dev

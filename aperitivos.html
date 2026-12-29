@@ -10,13 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <meta name="theme-color" content="#F6F1E8">
+  <meta name="recetario-ai-url" content="https://recetario-editorial-ai.lembitu.workers.dev">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Aperitivos">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon-aperitivos.svg">
-  <link rel="apple-touch-icon" href="icon-aperitivos.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 </head>
 <body data-collection="aperitivos" data-theme="aperitivos">
   <header class="site-header">
@@ -155,9 +156,9 @@
       <div class="modal-body">
         <h3 class="section-title first">Cuántos aperitivos calcular por persona</h3>
         <div class="table-scroll">
-          <table class="equiv-table tabular">
+          <table class="equiv-table tabular" aria-label="Guía de aperitivos por persona según ocasión">
             <thead>
-              <tr><th>Ocasión</th><th>Piezas / persona</th><th>Variedad recomendada</th></tr>
+              <tr><th scope="col">Ocasión</th><th scope="col">Piezas / persona</th><th scope="col">Variedad recomendada</th></tr>
             </thead>
             <tbody>
               <tr><td>Entrante o vermut antes de comer</td><td>3 – 4 uds</td><td>2 fríos + 1 dip o pincho</td></tr>
@@ -174,9 +175,9 @@
 
         <h3 class="section-title">Volumen líquido</h3>
         <div class="table-scroll">
-          <table class="equiv-table tabular">
+          <table class="equiv-table tabular" aria-label="Equivalencias de volumen líquido">
             <thead>
-              <tr><th>Medida</th><th>Equivalencia</th><th>Mililitros</th></tr>
+              <tr><th scope="col">Medida</th><th scope="col">Equivalencia</th><th scope="col">Mililitros</th></tr>
             </thead>
             <tbody>
               <tr><td>1 cup (taza estándar)</td><td>16 tbsp</td><td>240 ml</td></tr>
@@ -189,9 +190,9 @@
 
         <h3 class="section-title">Temperaturas de horno</h3>
         <div class="table-scroll">
-          <table class="equiv-table tabular">
+          <table class="equiv-table tabular" aria-label="Equivalencias de temperaturas de horno">
             <thead>
-              <tr><th>Calor tradicional (°C)</th><th>Con ventilador (°C)</th><th>Uso habitual</th></tr>
+              <tr><th scope="col">Calor tradicional (°C)</th><th scope="col">Con ventilador (°C)</th><th scope="col">Uso habitual</th></tr>
             </thead>
             <tbody>
               <tr><td>180 °C</td><td>160 °C</td><td>Tostas gratinadas, dips calientes</td></tr>
@@ -205,6 +206,7 @@
   </div>
 
   <script src="collections.js"></script>
+  <script src="ai-client.js"></script>
   <script src="app.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
@@ -215,3 +217,4 @@
   </script>
 </body>
 </html>
+https://recetario-editorial-ai.lembitu.workers.dev

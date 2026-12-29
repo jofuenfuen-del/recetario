@@ -141,6 +141,12 @@
     opacity: 1;
     transform: scale(1);
   }
+
+  body:has(.modal-backdrop.open, .drawer-backdrop.open) .cursor-halo,
+  body:has(.modal-backdrop.open, .drawer-backdrop.open) .cursor-halo.is-active {
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
 .landing-layer {
@@ -261,10 +267,16 @@
 .hero-title em {
   font-style: italic;
   font-weight: 600;
-  background: linear-gradient(120deg, #A64322 0%, #3F5E36 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #A64322;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero-title em {
+    background: linear-gradient(120deg, #A64322 0%, #3F5E36 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .hero-lead {
@@ -857,7 +869,7 @@
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 300;
+  z-index: 220;
   background-color: rgba(34, 27, 23, 0.5);
   backdrop-filter: blur(4px);
   display: none;

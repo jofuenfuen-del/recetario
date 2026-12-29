@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "Gran Recetario de Casa",
   "short_name": "Recetario",
   "description": "Postres internacionales, aperitivos y canapés con medidas métricas, escalador dinámico y planificador de picoteo.",
@@ -21,6 +22,18 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

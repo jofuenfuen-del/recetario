@@ -6,13 +6,14 @@
   <title>Gran Recetario · Postres, Aperitivos y Más</title>
   <meta name="description" content="Colección editorial de recetarios caseros con medidas métricas, escalador interactivo y sustituciones reales en España.">
   <meta name="theme-color" content="#F6F1E8">
+  <meta name="recetario-ai-url" content="https://recetario-editorial-ai.lembitu.workers.dev">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Gran Recetario">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -80,8 +81,8 @@
           <div class="gsearch-wrap" role="search">
             <div class="gsearch-box">
               <span aria-hidden="true">⌕</span>
-              <input type="search" id="globalSearchInput" aria-label="Buscar en todos los recetarios" placeholder="Buscar en todos los recetarios (ej. cardamomo, anchoa, hojaldre)...">
-              <kbd class="kbd-hint">Ctrl K</kbd>
+              <input type="search" id="globalSearchInput" role="combobox" aria-expanded="false" aria-controls="globalSearchResults" aria-autocomplete="list" aria-label="Buscar en todos los recetarios" placeholder="Buscar en todos los recetarios (ej. cardamomo, anchoa, hojaldre)...">
+              <kbd class="kbd-hint">Ctrl/⌘ K</kbd>
             </div>
             <div id="globalSearchResults" class="gsearch-results" role="listbox" aria-label="Resultados de búsqueda global"></div>
           </div>
@@ -139,6 +140,7 @@
   </div>
 
   <script src="collections.js"></script>
+  <script src="ai-client.js"></script>
   <script src="landing.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
@@ -149,3 +151,4 @@
   </script>
 </body>
 </html>
+https://recetario-editorial-ai.lembitu.workers.dev

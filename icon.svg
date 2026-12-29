@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Gran Recetario · Postres</title>
+  <rect width="512" height="512" fill="#F6F1E8"/>
+  <rect x="28" y="28" width="456" height="456" rx="84" fill="none" stroke="#DDD3C4" stroke-width="12"/>
+  <g transform="translate(0, 12)">
+    <path d="M184 140 Q184 166 210 166 Q184 166 184 192 Q184 166 158 166 Q184 166 184 140 Z" fill="#A64322"/>
+    <rect x="148" y="244" width="216" height="98" fill="#F3E2DA"/>
+    <rect x="148" y="276" width="216" height="32" fill="#A64322"/>
+    <path d="M148 276 H364 M148 308 H364" stroke="#221B17" stroke-width="10"/>
+    <rect x="148" y="244" width="216" height="98" fill="none" stroke="#221B17" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M148 244 L322 162 Q360 192 364 244 Z" fill="#FCF9F3" stroke="#221B17" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M290 140 Q296 116 316 112" fill="none" stroke="#221B17" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="290" cy="160" r="24" fill="#A64322" stroke="#221B17" stroke-width="12"/>
+    <path d="M280 154 A12 12 0 0 1 288 148" fill="none" stroke="#FCF9F3" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M158 342 C158 364 174 374 196 374 H316 C338 374 354 364 354 342 Z" fill="#EFE8DC" stroke="#221B17" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M120 342 H392" stroke="#221B17" stroke-width="16" stroke-linecap="round"/>
+  </g>
+</svg>
